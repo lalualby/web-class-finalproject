@@ -1,25 +1,220 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    
-    <!--Bootstrap-->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
-</head>
-<body>
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <!-- animate css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .about-section {
+        background-color: #f8fafc;
+        scroll-margin-top: 72px;
+      }
+      .about-card {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .about-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0.75rem 1.5rem rgba(13, 110, 253, 0.08) !important;
+      }
+    </style>
+  </head>
+  <body>
     <!--Navbar-->
     <nav>
-        <div class="container"></div>
+      <div class="container"></div>
     </nav>
 
     <!-- hero -->
     <section id="hero"></section>
+    
+    <!-- about us -->
+    <section id="about-us" class="about-section py-5">
+      <div class="container py-lg-4">
+        <!-- Section Header -->
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-lg-8">
+            <span
+              data-aos="fade-up"
+              data-aos-duration="500"
+              class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3 fw-semibold"
+            >
+              Tentang Kami
+            </span>
+            <h2
+              data-aos="fade-up"
+              data-aos-delay="100"
+              data-aos-duration="600"
+              class="display-6 fw-bold text-dark mb-3"
+            >
+              Kelas <span class="text-primary">X RPL B</span>
+            </h2>
+            <p
+              data-aos="fade-up"
+              data-aos-delay="200"
+              data-aos-duration="700"
+              class="text-secondary lead mb-0"
+            >
+              [Placeholder] Ruang kolaborasi, belajar pemrograman, dan tumbuh bersama sebagai generasi pengembang perangkat lunak yang kreatif dan solid.
+            </p>
+          </div>
+        </div>
 
-    <!-- about -->
-    <section id="about"></section>
+        <!-- Main About Content -->
+        <div class="row align-items-center g-4 g-lg-5 mb-5">
+          <div
+            class="col-lg-6"
+            data-aos="fade-right"
+            data-aos-duration="800"
+          >
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+              <div class="card-body p-4 p-md-5 text-center bg-primary bg-opacity-10">
+                <div class="py-4">
+                  <i class="bi bi-people-fill text-primary display-1 mb-3 d-block"></i>
+                  <h5 class="fw-bold text-dark mb-1">Foto Bersama Kelas X RPL B</h5>
+                  <p class="text-secondary small mb-0">
+                    [Placeholder: ganti dengan foto kelas atau ilustrasi tim]
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-6"
+            data-aos="fade-left"
+            data-aos-duration="800"
+          >
+            <h3 class="fw-bold text-dark mb-3">
+              Siapa Kami?
+            </h3>
+            <p class="text-secondary mb-3">
+              [Placeholder] Kelas X RPL B adalah bagian dari jurusan Rekayasa Perangkat Lunak yang berfokus pada pengembangan website, aplikasi, dan pemecahan masalah berbasis teknologi. Di kelas ini, setiap siswa saling mendukung dalam belajar coding, desain antarmuka, maupun kerja tim.
+            </p>
+            <p class="text-secondary mb-4">
+              [Placeholder] Website kelas ini dibuat sebagai pusat informasi bersama—mulai dari pengumuman, jadwal pelajaran, hingga aktivitas kelas agar semua anggota tetap terhubung dan terorganisir.
+            </p>
+
+            <!-- Info Chips -->
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center p-3 bg-white rounded-3 shadow-sm border border-light-subtle">
+                  <div class="flex-shrink-0 bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3">
+                    <i class="bi bi-mortarboard-fill fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="small text-secondary">Jurusan</div>
+                    <div class="fw-semibold text-dark">Rekayasa Perangkat Lunak</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center p-3 bg-white rounded-3 shadow-sm border border-light-subtle">
+                  <div class="flex-shrink-0 bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3">
+                    <i class="bi bi-person-badge-fill fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="small text-secondary">Wali Kelas</div>
+                    <div class="fw-semibold text-dark">[Nama Wali Kelas]</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center p-3 bg-white rounded-3 shadow-sm border border-light-subtle">
+                  <div class="flex-shrink-0 bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3">
+                    <i class="bi bi-people fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="small text-secondary">Jumlah Siswa</div>
+                    <div class="fw-semibold text-dark">[XX] Siswa</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center p-3 bg-white rounded-3 shadow-sm border border-light-subtle">
+                  <div class="flex-shrink-0 bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3">
+                    <i class="bi bi-calendar-event fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="small text-secondary">Tahun Ajaran</div>
+                    <div class="fw-semibold text-dark">2026 / 2027</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visi & Misi Cards -->
+        <div class="row g-4">
+          <div
+            class="col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            data-aos-duration="700"
+          >
+            <div class="card about-card h-100 border-0 shadow-sm rounded-4 p-2">
+              <div class="card-body p-4">
+                <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-3 p-3 mb-3">
+                  <i class="bi bi-eye-fill fs-4"></i>
+                </div>
+                <h4 class="fw-bold text-dark mb-2">Visi Kelas</h4>
+                <p class="text-secondary mb-0">
+                  [Placeholder] Menjadi kelas RPL yang unggul dalam keterampilan teknologi, aktif berkolaborasi, berkarakter baik, dan siap menghadapi tantangan dunia digital.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="250"
+            data-aos-duration="700"
+          >
+            <div class="card about-card h-100 border-0 shadow-sm rounded-4 p-2">
+              <div class="card-body p-4">
+                <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-3 p-3 mb-3">
+                  <i class="bi bi-rocket-takeoff-fill fs-4"></i>
+                </div>
+                <h4 class="fw-bold text-dark mb-2">Misi Kelas</h4>
+                <ul class="text-secondary ps-3 mb-0">
+                  <li class="mb-1">[Placeholder] Membangun budaya belajar coding dan diskusi yang suportif.</li>
+                  <li class="mb-1">[Placeholder] Mengasah kreativitas melalui proyek web dan perangkat lunak bersama.</li>
+                  <li>[Placeholder] Menjaga kekompakan, kedisiplinan, dan tanggung jawab di dalam kelas.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- news -->
     <section id="pengumuman"></section>
@@ -30,5 +225,20 @@
     <!-- report -->
     <section></section>
 
-</body>
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true,
+        offset: 80,
+      });
+    </script>
+  </body>
 </html>
