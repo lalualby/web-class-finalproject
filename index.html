@@ -28,20 +28,215 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
 
+    <!-- Design Reference Fonts & Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Alata&family=Source+Code+Pro:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+
     <style>
+      :root {
+        --idn-primary: #1e3a8a;
+        --idn-primary-container: #dce1ff;
+        --idn-on-primary-container: #00164e;
+        --idn-accent: #f97316;
+        --idn-on-accent: #111c2d;
+        --idn-accent-container: #ffede6;
+        --idn-on-accent-container: #552100;
+        --idn-surface: #f8fafc;
+        --idn-surface-container: #eff0fe;
+        --idn-outline-variant: #d8e3fb;
+        --idn-on-surface: #1e293b;
+        --idn-on-surface-variant: #545f73;
+      }
       html {
         scroll-behavior: smooth;
+      }
+      body {
+        background-color: var(--idn-surface);
+        color: var(--idn-on-surface);
+        font-family: "Alata", sans-serif;
+      }
+      .font-display,
+      .font-headline,
+      .font-title,
+      .font-label {
+        font-family: "Instrument Sans", sans-serif;
+      }
+      .font-mono-code {
+        font-family: "Source Code Pro", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      .idn-bg-primary {
+        background-color: var(--idn-primary) !important;
+        color: #ffffff !important;
+      }
+      .idn-text-primary {
+        color: var(--idn-primary) !important;
+      }
+      .idn-text-primary-container {
+        color: var(--idn-primary-container) !important;
+      }
+      .idn-bg-primary-container {
+        background-color: var(--idn-primary-container) !important;
+        color: var(--idn-on-primary-container) !important;
+      }
+      .idn-bg-accent {
+        background-color: var(--idn-accent) !important;
+        color: var(--idn-on-accent) !important;
+      }
+      .idn-text-accent {
+        color: var(--idn-accent) !important;
+      }
+      .idn-bg-accent-container {
+        background-color: var(--idn-accent-container) !important;
+        color: var(--idn-on-accent-container) !important;
+      }
+      .idn-bg-surface {
+        background-color: var(--idn-surface) !important;
+      }
+      .idn-bg-surface-container {
+        background-color: var(--idn-surface-container) !important;
+      }
+      .idn-border-outline {
+        border: 1px solid var(--idn-outline-variant) !important;
+      }
+      .idn-text-muted {
+        color: var(--idn-on-surface-variant) !important;
+      }
+      section[id] {
+        scroll-margin-top: 80px;
       }
     </style>
   </head>
   <body>
     <!--Navbar-->
-    <nav>
-      <div class="container"></div>
+    <nav class="navbar navbar-expand-lg sticky-top bg-white idn-border-outline border-top-0 border-start-0 border-end-0">
+      <div class="container py-1">
+        <a href="#hero" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none">
+          <span class="d-inline-flex align-items-center justify-content-center rounded idn-bg-primary" style="width: 36px; height: 36px;">
+            <span class="material-symbols-outlined fs-5" aria-hidden="true">school</span>
+          </span>
+          <span class="font-display fw-bold fs-5 idn-text-primary">IDNBS</span>
+          <span class="badge rounded-pill idn-bg-accent-container font-label fw-semibold px-2 py-1 d-none d-sm-inline-block">
+            X RPL B
+          </span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2 font-label fw-semibold">
+            <li class="nav-item">
+              <a class="nav-link px-3 py-1 rounded idn-bg-primary-container" href="#hero">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-1 idn-text-muted" href="#about-us">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-1 idn-text-muted" href="#pengumuman">Pengumuman</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-1 idn-text-muted" href="#pelajaran">Jadwal</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-1 idn-text-muted" href="#report">Daftar &amp; Kontak</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge rounded-pill idn-bg-surface-container idn-text-primary idn-border-outline px-3 py-2 font-label">
+              Portal Kelas X RPL B
+            </span>
+          </div>
+        </div>
+      </div>
     </nav>
 
     <!-- hero -->
-    <section id="hero"></section>
+    <section id="hero" class="py-4">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-duration="600">
+            <div class="idn-bg-primary rounded-3 p-4 h-100 d-flex flex-column justify-content-between gap-3 shadow-sm">
+              <div class="d-flex align-items-start justify-content-between gap-3">
+                <div>
+                  <span class="font-label small fw-semibold idn-text-primary-container d-block mb-1">
+                    KELAS BERIKUTNYA • X RPL B
+                  </span>
+                  <h1 id="next-subject-title" class="font-headline fw-bold h3 text-white mb-1">
+                    Basis Data Lanjut
+                  </h1>
+                  <p id="next-subject-countdown" class="font-mono-code small idn-text-primary-container mb-0">
+                    00:18:42 • 09:30 WIB
+                  </p>
+                </div>
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 idn-bg-accent flex-shrink-0" style="width: 48px; height: 48px;">
+                  <span class="material-symbols-outlined fs-4" aria-hidden="true">notifications_active</span>
+                </span>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3 border-top border-white border-opacity-25">
+                <span class="small idn-text-primary-container">
+                  Pengingat otomatis 15 menit sebelum mulai
+                </span>
+                <button
+                  type="button"
+                  onclick="toggleReminder(document.getElementById('next-subject-title').textContent)"
+                  class="btn btn-sm idn-bg-accent font-label fw-semibold px-3 py-2 d-inline-flex align-items-center gap-1 border-0"
+                >
+                  <span class="material-symbols-outlined fs-6" aria-hidden="true">notifications_active</span>
+                  <span>Ingatkan Saya</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100" data-aos-duration="600">
+            <div class="row g-3 h-100">
+              <div class="col-6">
+                <div class="bg-white idn-border-outline rounded-3 p-4 h-100 d-flex flex-column justify-content-between shadow-sm">
+                  <span class="font-label small fw-semibold idn-text-muted">Kelas Ditampilkan</span>
+                  <p class="font-headline fw-bold h3 idn-text-primary my-2 mb-1">X RPL B</p>
+                  <span class="small idn-text-muted">Wali: Ustadzah Ratna</span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="bg-white idn-border-outline rounded-3 p-4 h-100 d-flex flex-column justify-content-between shadow-sm">
+                  <span class="font-label small fw-semibold idn-text-muted">Pengingat Aktif</span>
+                  <p id="kpi-reminder-count" class="font-headline fw-bold h3 idn-text-primary my-2 mb-1">1 Jadwal</p>
+                  <span class="small idn-text-muted">Notifikasi perangkat aktif</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     
     <!-- about us -->
     <section id="about-us" class="about-section py-5">
@@ -215,13 +410,147 @@
     </section>
 
     <!-- news -->
-    <section id="pengumuman"></section>
+    <section id="pengumuman" class="py-4">
+      <div class="container">
+        <div class="bg-white idn-border-outline rounded-3 p-4 shadow-sm" data-aos="fade-up" data-aos-duration="600">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-4">
+              <div class="rounded-3 overflow-hidden idn-border-outline idn-bg-surface-container d-flex align-items-center justify-content-center" style="height: 224px;">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrAr3-cL0kTTDl-PT-qIA-ps03FZjd6BLdUEKpinN8wgSKA4bKQu0rarS-HD-aa_39SxynbWhFatagf0L-1Ji-xYgAr4yduL7RyWmNWEKx4PJ-_DnIjF0f2PP5Lj1KToqPsH8rCCR1FcbSo0mzvfsI4x3o1GlspuJQD2bbVtc3xm3h-PLhegRODB07pjF1yyK1NnIpusoLX6deHfBQn6VrdVUR0bO2oEW7Ox8sjFm38-P7r8eG67UuUkb9RNOU_MXg"
+                  alt="Guru IDNBS memandu pembelajaran daring"
+                  class="w-100 h-100 object-fit-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('d-none');"
+                />
+                <div class="d-none text-center p-4">
+                  <span class="material-symbols-outlined idn-text-primary fs-1 d-block mb-2" aria-hidden="true">campaign</span>
+                  <span class="font-label small fw-semibold idn-text-muted">Pengumuman Sekolah IDNBS</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-8 d-flex flex-column gap-3">
+              <div>
+                <span class="font-label small fw-semibold idn-text-primary d-block mb-1">PENGUMUMAN SEKOLAH</span>
+                <h2 class="font-headline fw-bold h4 mb-2">
+                  Persiapan Penilaian Tengah Semester &amp; Sinkronisasi Kelas
+                </h2>
+                <p class="idn-text-muted mb-0">
+                  Siswa diharapkan memeriksa jadwal setiap pagi pukul 07:00 WIB dan mengaktifkan pengingat kelas.
+                </p>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-md-4">
+                  <div class="p-3 rounded idn-bg-surface-container idn-border-outline d-flex align-items-start gap-2 h-100">
+                    <span class="material-symbols-outlined idn-text-accent fs-5 flex-shrink-0" aria-hidden="true">notifications_active</span>
+                    <span class="small">Pengingat otomatis 15 menit sebelum mulai</span>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="p-3 rounded idn-bg-surface-container idn-border-outline d-flex align-items-start gap-2 h-100">
+                    <span class="material-symbols-outlined idn-text-primary fs-5 flex-shrink-0" aria-hidden="true">visibility</span>
+                    <span class="small">Akses pantau lintas kelas (Lihat Saja)</span>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="p-3 rounded idn-bg-surface-container idn-border-outline d-flex align-items-start gap-2 h-100">
+                    <span class="material-symbols-outlined idn-text-primary fs-5 flex-shrink-0" aria-hidden="true">verified</span>
+                    <span class="small">Piket &amp; struktur kelas selalu terbarukan</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- lesson timeable -->
-    <section id="pelajaran"></section>
+    <section id="pelajaran" class="py-4">
+      <div class="container">
+        <div class="bg-white idn-border-outline rounded-3 p-4 shadow-sm" data-aos="fade-up" data-aos-duration="600">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div>
+              <span class="font-label small fw-semibold idn-text-primary d-block mb-1">JADWAL PELAJARAN</span>
+              <h2 class="font-headline fw-bold h4 mb-0">Jadwal Kelas X RPL B</h2>
+            </div>
+
+            <div role="tablist" aria-label="Pilih hari" class="d-inline-flex flex-wrap gap-1 p-1 idn-bg-surface-container rounded-3">
+              <button type="button" role="tab" aria-selected="true" onclick="selectDay('senin', this)" class="day-tab btn btn-sm idn-bg-primary font-label fw-semibold px-3 py-1 border-0">Senin</button>
+              <button type="button" role="tab" aria-selected="false" onclick="selectDay('selasa', this)" class="day-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Selasa</button>
+              <button type="button" role="tab" aria-selected="false" onclick="selectDay('rabu', this)" class="day-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Rabu</button>
+              <button type="button" role="tab" aria-selected="false" onclick="selectDay('kamis', this)" class="day-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Kamis</button>
+              <button type="button" role="tab" aria-selected="false" onclick="selectDay('jumat', this)" class="day-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Jumat</button>
+            </div>
+          </div>
+
+          <div id="student-schedule-grid" class="row g-3"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- report -->
-    <section></section>
+    <section id="report" class="py-4 pb-5">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-7" data-aos="fade-up" data-aos-duration="600">
+            <div class="bg-white idn-border-outline rounded-3 p-4 h-100 d-flex flex-column justify-content-between gap-3 shadow-sm">
+              <div>
+                <span class="font-label small fw-semibold idn-text-primary d-block mb-1">PENDAFTARAN EKSKUL &amp; KELAS TAMBAHAN</span>
+                <h2 class="font-headline fw-bold h4 mb-0">Daftar Kelas Pengayaan IDNBS</h2>
+              </div>
+
+              <form onsubmit="handleDaftar(event)" class="row g-2 align-items-end">
+                <div class="col-sm-4">
+                  <label for="daftar-club" class="form-label font-label small fw-semibold idn-text-muted mb-1">Pilih Program</label>
+                  <select id="daftar-club" class="form-select form-select-sm idn-bg-surface idn-border-outline">
+                    <option>Klub Algoritma</option>
+                    <option>Desain UI/UX</option>
+                    <option>Bahasa Arab &amp; Inggris</option>
+                  </select>
+                </div>
+                <div class="col-sm-4">
+                  <label for="daftar-note" class="form-label font-label small fw-semibold idn-text-muted mb-1">Catatan Minat</label>
+                  <input id="daftar-note" type="text" placeholder="Contoh: Persiapan LKS" class="form-control form-control-sm idn-bg-surface idn-border-outline" />
+                </div>
+                <div class="col-sm-4">
+                  <button type="submit" class="btn btn-sm idn-bg-primary font-label fw-semibold w-100 py-2 border-0">
+                    Kirim Pendaftaran
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100" data-aos-duration="600">
+            <footer id="kontak" class="idn-bg-primary rounded-3 p-4 h-100 d-flex flex-column justify-content-between gap-3 shadow-sm">
+              <div>
+                <span class="font-display fw-bold fs-5 text-white d-block mb-1">Kontak Akademik IDNBS</span>
+                <p class="small idn-text-primary-container mb-0">
+                  akademik@idnbs.sch.id • Senin–Jumat, 07:00–16:00 WIB
+                </p>
+              </div>
+              <span class="badge rounded-pill idn-bg-accent font-label fw-semibold px-3 py-2 align-self-start">
+                Layanan Bantuan Siswa Aktif
+              </span>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div
+      id="toast-box"
+      class="d-none position-fixed bottom-0 end-0 m-4 idn-bg-primary px-4 py-3 rounded-3 shadow-lg"
+      style="z-index: 1080;"
+    >
+      <div class="d-flex align-items-center gap-2">
+        <span class="material-symbols-outlined idn-text-accent fs-5" aria-hidden="true">notifications_active</span>
+        <span id="toast-msg" class="font-label small fw-semibold text-white">Pengingat aktif.</span>
+      </div>
+    </div>
 
     <!-- Bootstrap JS -->
     <script
@@ -237,6 +566,99 @@
         once: true,
         offset: 80,
       });
+
+      const jadwalByDay = {
+        senin: [
+          { title: 'Basis Data Lanjut', time: '07:30 - 09:00', icon: 'storage', desc: 'Normalisasi tabel dan indeks kueri SQL.' },
+          { title: 'Desain Produk', time: '09:30 - 11:00', icon: 'palette', desc: 'Riset pengguna dan prototipe aplikasi.' },
+          { title: 'Bahasa Inggris', time: '11:15 - 12:30', icon: 'translate', desc: 'Presentasi proyek digital.' }
+        ],
+        selasa: [
+          { title: 'Pemrograman Backend', time: '07:30 - 09:30', icon: 'dns', desc: 'Membangun REST API terstruktur.' }
+        ],
+        rabu: [
+          { title: 'Matematika Terapan', time: '08:00 - 09:30', icon: 'calculate', desc: 'Statistika dan probabilitas.' }
+        ],
+        kamis: [
+          { title: 'UI Engineering', time: '07:30 - 09:00', icon: 'code', desc: 'Animasi web dan aksesibilitas.' }
+        ],
+        jumat: [
+          { title: 'Evaluasi Sprint', time: '08:00 - 10:00', icon: 'groups', desc: 'Demo mingguan kelas X RPL B.' }
+        ]
+      };
+
+      let currentDay = 'senin';
+      const activeReminders = new Set(['Basis Data Lanjut']);
+
+      function renderSchedule() {
+        const dayItems = jadwalByDay[currentDay] || [];
+        document.getElementById('student-schedule-grid').innerHTML = dayItems.map(item => {
+          const isReminded = activeReminders.has(item.title);
+          return `
+            <div class="col-md-6 col-lg-4">
+              <article class="idn-bg-surface idn-border-outline rounded-3 p-3 d-flex flex-column justify-content-between gap-2 h-100">
+                <header class="d-flex align-items-start justify-content-between gap-2">
+                  <div>
+                    <h3 class="font-title fw-semibold fs-6 mb-1">${item.title}</h3>
+                    <p class="font-mono-code small idn-text-primary mb-0">${item.time}</p>
+                  </div>
+                  <span class="material-symbols-outlined idn-text-accent fs-5" aria-hidden="true">${item.icon}</span>
+                </header>
+                <p class="small idn-text-muted mb-2">${item.desc}</p>
+                <footer class="pt-2 border-top" style="border-color: var(--idn-outline-variant) !important;">
+                  <button
+                    type="button"
+                    onclick="toggleReminder('${item.title}')"
+                    class="btn btn-sm d-inline-flex align-items-center gap-1 font-label fw-semibold border-0 ${isReminded ? 'idn-bg-accent' : 'idn-bg-accent-container'}"
+                  >
+                    <span class="material-symbols-outlined fs-6" aria-hidden="true">notifications_active</span>
+                    <span>${isReminded ? 'Pengingat Aktif' : 'Ingatkan Saya'}</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function selectDay(day, btn) {
+        currentDay = day;
+        document.querySelectorAll('.day-tab').forEach(tab => {
+          tab.setAttribute('aria-selected', 'false');
+          tab.className = 'day-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0';
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.className = 'day-tab btn btn-sm idn-bg-primary font-label fw-semibold px-3 py-1 border-0';
+        renderSchedule();
+      }
+
+      function toggleReminder(subject) {
+        if (activeReminders.has(subject)) {
+          activeReminders.delete(subject);
+          showToast('Pengingat dimatikan: ' + subject);
+        } else {
+          activeReminders.add(subject);
+          showToast('Pengingat diaktifkan untuk: ' + subject);
+        }
+        document.getElementById('kpi-reminder-count').textContent = `${activeReminders.size} Jadwal`;
+        renderSchedule();
+      }
+
+      function handleDaftar(e) {
+        e.preventDefault();
+        showToast('Pendaftaran ' + document.getElementById('daftar-club').value + ' berhasil dikirim.');
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const box = document.getElementById('toast-box');
+        document.getElementById('toast-msg').textContent = msg;
+        box.classList.remove('d-none');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('d-none'), 3000);
+      }
+
+      renderSchedule();
     </script>
   </body>
 </html>
