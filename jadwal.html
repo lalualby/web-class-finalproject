@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schedule — X RPL B</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --navy-deep: #010736;
+        --navy-mid: #132052;
+        --navy-soft: #253668;
+        --royal: #305cde;
+        --royal-hover: #244bc2;
+        --cream: #faf0c8;
+
+        --bg: #f4f7fc;
+        --bg-alt: #ebf0fa;
+        --surface: #ffffff;
+        --surface-muted: #eef2fb;
+        --ink: #010736;
+        --ink-muted: #4b587c;
+        --border: #d7e0f4;
+        --shadow-card: 0 8px 24px rgba(1, 7, 54, 0.05);
+      }
+
+      html[data-theme="dark"] {
+        --bg: #010736;
+        --bg-alt: #081147;
+        --surface: #0d1852;
+        --surface-muted: #162468;
+        --ink: #f3f6ff;
+        --ink-muted: #a6b4db;
+        --border: #233378;
+        --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.36);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+
+      .font-mono-dev {
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .lucide {
+        width: 1.05em;
+        height: 1.05em;
+        vertical-align: -0.15em;
+        stroke-width: 2;
+      }
+
+      /* Floating Navbar */
+      .floating-nav-wrap {
+        position: sticky;
+        top: 12px;
+        z-index: 1040;
+        padding: 0 12px;
+      }
+
+      .floating-nav {
+        background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 10px 28px rgba(1, 7, 54, 0.1);
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0.45rem 0.9rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        background: linear-gradient(135deg, var(--navy-deep), var(--royal));
+        color: #ffffff;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+
+      .nav-link-custom {
+        color: var(--ink-muted);
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .nav-link-custom:hover,
+      .nav-link-custom.active {
+        color: var(--royal);
+        background-color: var(--surface-muted);
+      }
+
+      html[data-theme="dark"] .nav-link-custom:hover,
+      html[data-theme="dark"] .nav-link-custom.active {
+        color: var(--cream);
+      }
+
+      .year-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--royal);
+        background-color: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.32rem 0.7rem;
+      }
+
+      html[data-theme="dark"] .year-pill {
+        color: var(--cream);
+      }
+
+      .theme-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background-color: var(--surface-muted);
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      .theme-btn:hover {
+        border-color: var(--royal);
+        transform: scale(1.06);
+      }
+
+      .theme-btn:active {
+        transform: scale(0.92);
+      }
+
+      .theme-btn i,
+      .theme-btn svg {
+        display: inline-block;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+      }
+
+      .theme-btn.is-animating i,
+      .theme-btn.is-animating svg {
+        transform: rotate(360deg) scale(1.15);
+      }
+
+      /* Buttons & Badges */
+      .btn-royal {
+        background-color: var(--royal);
+        color: #ffffff;
+        border: 1px solid transparent;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 0.55rem 1.1rem;
+      }
+
+      .btn-royal:hover {
+        background-color: var(--royal-hover);
+        color: #ffffff;
+      }
+
+      .btn-outline-blue {
+        background-color: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 0.55rem 1.1rem;
+      }
+
+      .btn-outline-blue:hover {
+        background-color: var(--surface-muted);
+        border-color: var(--royal);
+        color: var(--ink);
+      }
+
+      .surface-card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: var(--shadow-card);
+      }
+
+      /* Live Highlighting */
+      .day-card-today {
+        border: 2px solid var(--royal) !important;
+        box-shadow: 0 12px 28px rgba(48, 92, 222, 0.14);
+      }
+
+      .live-badge {
+        background-color: var(--royal);
+        color: #ffffff;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+        letter-spacing: 0.04em;
+      }
+
+      .slot-row {
+        display: grid;
+        grid-template-columns: 44px 104px 96px 1fr;
+        gap: 0.65rem;
+        align-items: center;
+        padding: 0.55rem 0.7rem;
+        border-radius: 6px;
+        border-bottom: 1px dashed var(--border);
+        font-size: 0.86rem;
+      }
+
+      .slot-row:last-child {
+        border-bottom: 0;
+      }
+
+      .slot-spirit {
+        background-color: color-mix(in srgb, var(--royal) 8%, var(--surface));
+      }
+
+      .slot-break {
+        background-color: color-mix(in srgb, var(--cream) 45%, var(--surface));
+        color: #5c4a12;
+      }
+
+      html[data-theme="dark"] .slot-break {
+        background-color: rgba(250, 240, 200, 0.12);
+        color: var(--cream);
+      }
+
+      .slot-active-now {
+        background-color: var(--royal) !important;
+        color: #ffffff !important;
+        border-bottom-color: transparent !important;
+      }
+
+      .slot-active-now .slot-muted {
+        color: rgba(255, 255, 255, 0.85) !important;
+      }
+
+      .slot-muted {
+        color: var(--ink-muted);
+      }
+
+      @media (max-width: 767.98px) {
+        .slot-row {
+          grid-template-columns: 36px 96px 1fr;
+        }
+        .slot-teacher {
+          grid-column: 1 / -1;
+          padding-left: 36px;
+          font-size: 0.78rem;
+        }
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--navy-deep);
+        color: #dbe4ff;
+        border-top: 1px solid var(--navy-soft);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating Navbar -->
+    <div class="floating-nav-wrap">
+      <nav class="navbar navbar-expand-lg floating-nav">
+        <div class="container-fluid px-1 px-lg-2">
+          <a href="index.html" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none me-0">
+            <span class="brand-mark font-mono-dev small">&lt;/&gt;</span>
+            <span class="fw-bold fs-6" style="color: var(--ink); letter-spacing: 0.03em;">X RPL B</span>
+          </a>
+
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i data-lucide="menu" style="width: 22px; height: 22px; color: var(--ink);"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto gap-1 my-2 my-lg-0 text-center">
+              <li class="nav-item"><a class="nav-link-custom d-inline-block" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link-custom d-inline-block" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link-custom d-inline-block" href="index.html#pengurus">Structure</a></li>
+              <li class="nav-item"><a class="nav-link-custom d-inline-block" href="index.html#dokumentasi">Gallery</a></li>
+              <li class="nav-item"><a class="nav-link-custom active d-inline-block" href="jadwal.html">Schedule</a></li>
+              <li class="nav-item"><a class="nav-link-custom d-inline-block" href="index.html#papan-kelas">Menfess</a></li>
+            </ul>
+
+            <div class="d-flex align-items-center justify-content-center gap-2">
+              <span class="year-pill">2026/2027</span>
+              <button
+                type="button"
+                id="theme-toggle"
+                class="theme-btn"
+                onclick="toggleTheme()"
+                aria-label="Toggle theme"
+                title="Toggle theme"
+              >
+                <i data-lucide="moon" style="width: 16px; height: 16px;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Live Header Banner -->
+    <section class="py-4 py-lg-5">
+      <div class="container">
+        <div class="surface-card p-4 p-lg-5 mb-4" style="background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid)); color: #ffffff; border-color: var(--navy-soft);">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <div class="d-inline-flex align-items-center gap-2 px-2 py-1 rounded mb-3 font-mono-dev small" style="background-color: rgba(48, 92, 222, 0.35); color: var(--cream);">
+                <i data-lucide="radio"></i>
+                <span>LIVE REALTIME SCHEDULE &bull; X RPL B</span>
+              </div>
+              <h1 class="fw-bold h2 mb-0">Jadwal Pelajaran &amp; Guru Mapel</h1>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="p-3 rounded" style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="font-mono-dev small" id="live-date-label" style="color: var(--cream);">-</span>
+                  <span class="font-mono-dev fw-bold fs-5" id="live-clock">00:00:00</span>
+                </div>
+                <div class="pt-2 border-top small" style="border-color: rgba(255, 255, 255, 0.15) !important;" id="live-status-banner">
+                  Memuat status jadwal...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <div class="d-flex flex-wrap gap-2" id="day-filters">
+            <button type="button" class="btn btn-sm btn-royal" onclick="setFilter('all', this)">All Days</button>
+            <button type="button" class="btn btn-sm btn-outline-blue" onclick="setFilter('today', this)">Today Only</button>
+            <button type="button" class="btn btn-sm btn-outline-blue" onclick="setFilter('Senin', this)">Senin</button>
+            <button type="button" class="btn btn-sm btn-outline-blue" onclick="setFilter('Selasa', this)">Selasa</button>
+            <button type="button" class="btn btn-sm btn-outline-blue" onclick="setFilter('Rabu', this)">Rabu</button>
+            <button type="button" class="btn btn-sm btn-outline-blue" onclick="setFilter('Kamis', this)">Kamis</button>
+            <button type="button" class="btn btn-sm btn-outline-blue" onclick="setFilter('Jumat', this)">Jumat</button>
+            <button type="button" class="btn btn-sm btn-outline-blue" onclick="setFilter('Sabtu', this)">Sabtu</button>
+          </div>
+          <a href="index.html" class="btn btn-sm btn-outline-blue d-inline-flex align-items-center gap-1">
+            <i data-lucide="arrow-left"></i>
+            <span>Back to Portal</span>
+          </a>
+        </div>
+
+        <!-- Schedule Grid -->
+        <div class="row g-4" id="schedule-grid"></div>
+      </div>
+    </section>
+
+    <!-- Large Footer -->
+    <footer class="site-footer py-5 mt-4">
+      <div class="container py-lg-2">
+        <div class="row g-4 align-items-start pb-4 border-bottom" style="border-color: var(--navy-soft) !important;">
+          <div class="col-lg-5">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="brand-mark font-mono-dev small">&lt;/&gt;</span>
+              <span class="fw-bold fs-5 text-white">X RPL B</span>
+            </div>
+            <p class="small mb-3" style="color: #a8b7e6; max-width: 360px; line-height: 1.65;">
+              Halaman jadwal resmi kelas X RPL B — SMK IDN Boarding School lengkap dengan guru pengampu dan penanda jam live.
+            </p>
+            <span class="badge font-mono-dev px-3 py-2" style="background-color: var(--navy-mid); color: var(--cream); border: 1px solid var(--navy-soft); border-radius: 6px;">
+              Academic Year 2026 / 2027
+            </span>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <h4 class="font-mono-dev text-uppercase small fw-semibold mb-3" style="color: var(--cream); letter-spacing: 0.08em;">
+              Navigation
+            </h4>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="index.html" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">Home</a>
+              <a href="about.html" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">About</a>
+              <a href="index.html#pengurus" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">Structure</a>
+              <a href="index.html#dokumentasi" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">Gallery</a>
+              <a href="jadwal.html" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">Schedule</a>
+              <a href="index.html#papan-kelas" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">Menfess</a>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 text-lg-end">
+            <h4 class="font-mono-dev text-uppercase small fw-semibold mb-3" style="color: var(--cream); letter-spacing: 0.08em;">
+              Quick Action
+            </h4>
+            <a href="index.html#hero" class="btn btn-royal d-inline-flex align-items-center gap-2">
+              <i data-lucide="home"></i>
+              <span>Back to Home</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-4 d-flex flex-wrap align-items-center justify-content-between gap-2 small" style="color: #a8b7e6;">
+          <span>&copy; 2026 X RPL B &bull; SMK IDN Boarding School</span>
+          <span class="font-mono-dev">Live Realtime Schedule</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const btn = document.getElementById("theme-toggle");
+        if (btn) {
+          btn.innerHTML = `<i data-lucide="${theme === "dark" ? "sun" : "moon"}" style="width: 16px; height: 16px;"></i>`;
+        }
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+      }
+
+      function toggleTheme() {
+        const btn = document.getElementById("theme-toggle");
+        if (btn) {
+          btn.classList.add("is-animating");
+          setTimeout(() => btn.classList.remove("is-animating"), 360);
+        }
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        const next = current === "dark" ? "light" : "dark";
+        localStorage.setItem("xrplb_theme", next);
+        applyTheme(next);
+      }
+
+      applyTheme(localStorage.getItem("xrplb_theme") || "light");
+
+      const scheduleTable = [
+        {
+          dayIndex: 1,
+          day: "Senin",
+          slots: [
+            { jam: "-", time: "07.00 - 07.30", mapel: "MORNING SPIRIT", guru: "", type: "spirit" },
+            { jam: "1", time: "07.30 - 08.15", mapel: "DIN", guru: "Ahmad" },
+            { jam: "2", time: "08.15 - 09.00", mapel: "DIN", guru: "Ahmad" },
+            { jam: "3", time: "09.00 - 09.45", mapel: "ENG", guru: "Ahmad Mustazar" },
+            { jam: "-", time: "09.45 - 10.00", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "4", time: "10.00 - 10.45", mapel: "ENG", guru: "Ahmad Mustazar" },
+            { jam: "5", time: "10.45 - 11.15", mapel: "BK", guru: "Khairul Fajri, S.Pd., Gr." },
+            { jam: "-", time: "11.30 - 13.00", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "6", time: "13.15 - 13.45", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "7", time: "13.45 - 14.45", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." }
+          ]
+        },
+        {
+          dayIndex: 2,
+          day: "Selasa",
+          slots: [
+            { jam: "-", time: "07.00 - 07.30", mapel: "MORNING SPIRIT", guru: "", type: "spirit" },
+            { jam: "1", time: "07.30 - 08.15", mapel: "DIN", guru: "Ahmad" },
+            { jam: "2", time: "08.15 - 09.00", mapel: "DIN", guru: "Ahmad" },
+            { jam: "3", time: "09.00 - 09.45", mapel: "ENG", guru: "Ahmad Mustazar" },
+            { jam: "-", time: "09.45 - 10.00", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "4", time: "10.00 - 10.45", mapel: "ENG", guru: "Ahmad Mustazar" },
+            { jam: "5", time: "10.45 - 11.15", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "-", time: "11.30 - 13.00", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "6", time: "13.15 - 13.45", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "7", time: "13.45 - 14.45", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." }
+          ]
+        },
+        {
+          dayIndex: 3,
+          day: "Rabu",
+          slots: [
+            { jam: "-", time: "07.00 - 07.30", mapel: "MORNING SPIRIT", guru: "", type: "spirit" },
+            { jam: "1", time: "07.30 - 08.15", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "2", time: "08.15 - 09.00", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "3", time: "09.00 - 09.45", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "-", time: "09.45 - 10.00", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "4", time: "10.00 - 10.45", mapel: "ENG", guru: "Ahmad Mustazar" },
+            { jam: "5", time: "10.45 - 11.15", mapel: "ENG", guru: "Ahmad Mustazar" },
+            { jam: "-", time: "11.30 - 13.00", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "6", time: "13.15 - 13.45", mapel: "DIN", guru: "Ahmad" },
+            { jam: "7", time: "13.45 - 14.45", mapel: "DIN", guru: "Ahmad" }
+          ]
+        },
+        {
+          dayIndex: 4,
+          day: "Kamis",
+          slots: [
+            { jam: "-", time: "07.00 - 07.30", mapel: "MORNING SPIRIT", guru: "", type: "spirit" },
+            { jam: "1", time: "07.30 - 08.15", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "2", time: "08.15 - 09.00", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "3", time: "09.00 - 09.45", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "-", time: "09.45 - 10.00", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "4", time: "10.00 - 10.45", mapel: "ENG", guru: "Ahmad Mustazar" },
+            { jam: "5", time: "10.45 - 11.15", mapel: "ENG", guru: "Ahmad Mustazar" },
+            { jam: "-", time: "11.30 - 13.00", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "6", time: "13.15 - 13.45", mapel: "DIN", guru: "Ahmad" },
+            { jam: "7", time: "13.45 - 14.45", mapel: "DIN", guru: "Ahmad" }
+          ]
+        },
+        {
+          dayIndex: 5,
+          day: "Jumat",
+          slots: [
+            { jam: "-", time: "07.00 - 07.15", mapel: "MORNING SPIRIT", guru: "", type: "spirit" },
+            { jam: "1", time: "07.30 - 08.15", mapel: "-", guru: "-" },
+            { jam: "2", time: "08.15 - 09.00", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "3", time: "09.00 - 09.45", mapel: "IT", guru: "Muhammad Ammar Ayyasy, S.Kom." },
+            { jam: "-", time: "09.45 - 10.00", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "4", time: "10.00 - 10.45", mapel: "DIN", guru: "Ahmad" },
+            { jam: "5", time: "10.45 - 11.15", mapel: "DIN", guru: "Ahmad" },
+            { jam: "-", time: "11.15 - 13.30", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "6", time: "13.30 - 14.15", mapel: "BK", guru: "Khairul Fajri, S.Pd., Gr." },
+            { jam: "7", time: "14.15 - 14.45", mapel: "BK", guru: "Khairul Fajri, S.Pd., Gr." }
+          ]
+        },
+        {
+          dayIndex: 6,
+          day: "Sabtu",
+          slots: [
+            { jam: "-", time: "07.00 - 07.15", mapel: "MORNING SPIRIT", guru: "", type: "spirit" },
+            { jam: "1", time: "07.30 - 08.15", mapel: "Mapel Umum", guru: "Mapel Umum" },
+            { jam: "2", time: "08.15 - 09.00", mapel: "Mapel Umum", guru: "Mapel Umum" },
+            { jam: "3", time: "09.00 - 09.45", mapel: "Mapel Umum", guru: "Mapel Umum" },
+            { jam: "-", time: "09.45 - 10.00", mapel: "ISTIRAHAT", guru: "", type: "break" },
+            { jam: "4", time: "10.00 - 10.45", mapel: "Mapel Umum", guru: "Mapel Umum" },
+            { jam: "5", time: "10.45 - 11.30", mapel: "Mapel Umum", guru: "Mapel Umum" }
+          ]
+        }
+      ];
+
+      let activeFilter = "all";
+
+      function parseRangeToMinutes(rangeStr) {
+        const parts = rangeStr.split("-").map(s => s.trim());
+        const toMin = str => {
+          const [h, m] = str.split(".").map(Number);
+          return h * 60 + m;
+        };
+        return [toMin(parts[0]), toMin(parts[1])];
+      }
+
+      function setFilter(filterVal, btn) {
+        activeFilter = filterVal;
+        document.querySelectorAll("#day-filters button").forEach(b => {
+          b.className = "btn btn-sm btn-outline-blue";
+        });
+        btn.className = "btn btn-sm btn-royal";
+        renderLiveSchedule();
+      }
+
+      function renderLiveSchedule() {
+        const now = new Date();
+        const todayIdx = now.getDay(); // 0=Sun, 1=Mon ... 6=Sat
+        const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+        const dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+        const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+        document.getElementById("live-date-label").textContent =
+          `${dayNames[todayIdx]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+        document.getElementById("live-clock").textContent =
+          `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")} WIB`;
+
+        const todayObj = scheduleTable.find(d => d.dayIndex === todayIdx);
+        let activeSlot = null;
+        if (todayObj) {
+          activeSlot = todayObj.slots.find(slot => {
+            const [start, end] = parseRangeToMinutes(slot.time);
+            return nowMinutes >= start && nowMinutes < end;
+          });
+        }
+
+        const statusEl = document.getElementById("live-status-banner");
+        if (!todayObj) {
+          statusEl.innerHTML = `<span class="font-mono-dev">Hari Minggu — Tidak ada jadwal KBM reguler.</span>`;
+        } else if (activeSlot) {
+          const guruText = activeSlot.guru ? ` • Guru: <strong>${activeSlot.guru}</strong>` : "";
+          statusEl.innerHTML = `Sedang berlangsung: <strong>${activeSlot.mapel}</strong> (${activeSlot.time})${guruText}`;
+        } else {
+          statusEl.innerHTML = `Hari <strong>${todayObj.day}</strong> — Di luar jam pelajaran aktif.`;
+        }
+
+        const visibleDays = scheduleTable.filter(d => {
+          if (activeFilter === "all") return true;
+          if (activeFilter === "today") return d.dayIndex === todayIdx;
+          return d.day === activeFilter;
+        });
+
+        const grid = document.getElementById("schedule-grid");
+        if (visibleDays.length === 0) {
+          grid.innerHTML = `
+            <div class="col-12">
+              <div class="surface-card p-4 text-center small" style="color: var(--ink-muted);">
+                Tidak ada jadwal KBM untuk hari Minggu. Pilih <strong>All Days</strong> untuk melihat jadwal Senin–Sabtu.
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = visibleDays.map(dayObj => {
+          const isToday = dayObj.dayIndex === todayIdx;
+          const colClass = visibleDays.length === 1 ? "col-12" : "col-lg-6";
+          return `
+            <div class="${colClass}">
+              <div class="surface-card p-3 p-md-4 h-100 ${isToday ? "day-card-today" : ""}">
+                <div class="d-flex align-items-center justify-content-between pb-3 mb-2 border-bottom" style="border-color: var(--border) !important;">
+                  <div>
+                    <h2 class="fw-bold h5 mb-0">${dayObj.day}</h2>
+                    <span class="font-mono-dev small slot-muted">X RPL B</span>
+                  </div>
+                  ${isToday ? '<span class="live-badge">LIVE TODAY</span>' : '<span class="year-pill">Regular</span>'}
+                </div>
+
+                <div>
+                  ${dayObj.slots.map(slot => {
+                    const [start, end] = parseRangeToMinutes(slot.time);
+                    const isNow = isToday && nowMinutes >= start && nowMinutes < end;
+                    const rowTypeClass = slot.type === "spirit" ? "slot-spirit" : slot.type === "break" ? "slot-break" : "";
+                    return `
+                      <div class="slot-row ${rowTypeClass} ${isNow ? "slot-active-now" : ""}">
+                        <span class="font-mono-dev small fw-semibold slot-muted">${slot.jam === "-" ? "&bull;" : "J" + slot.jam}</span>
+                        <span class="font-mono-dev small">${slot.time}</span>
+                        <span class="fw-bold">${slot.mapel}</span>
+                        <span class="slot-teacher ${isNow ? "" : "slot-muted"}">
+                          ${slot.guru ? slot.guru : ""}
+                          ${isNow ? ' <span class="badge bg-light text-dark ms-1">NOW</span>' : ""}
+                        </span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      renderLiveSchedule();
+      setInterval(renderLiveSchedule, 1000);
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    </script>
+  </body>
+</html>

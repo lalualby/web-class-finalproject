@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>X RPL B — Class Portal</title>
 
     <!-- Bootstrap -->
     <link
@@ -13,210 +13,680 @@
       crossorigin="anonymous"
     />
 
-    <!-- animate css -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- AOS (Animate On Scroll) -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 
-    <!-- Bootstrap Icons -->
+    <!-- Fonts -->
     <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    />
-
-    <!-- Design Reference Fonts & Material Symbols -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Alata&family=Source+Code+Pro:wght@600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
     <style>
       :root {
-        --idn-primary: #1e3a8a;
-        --idn-primary-container: #dce1ff;
-        --idn-on-primary-container: #00164e;
-        --idn-accent: #f97316;
-        --idn-on-accent: #111c2d;
-        --idn-accent-container: #ffede6;
-        --idn-on-accent-container: #552100;
-        --idn-surface: #f8fafc;
-        --idn-surface-container: #eff0fe;
-        --idn-outline-variant: #d8e3fb;
-        --idn-on-surface: #1e293b;
-        --idn-on-surface-variant: #545f73;
+        --navy-deep: #010736;
+        --navy-mid: #132052;
+        --navy-soft: #253668;
+        --royal: #305cde;
+        --royal-hover: #244bc2;
+        --cream: #faf0c8;
+
+        --bg: #f4f7fc;
+        --bg-alt: #ebf0fa;
+        --surface: #ffffff;
+        --surface-muted: #eef2fb;
+        --ink: #010736;
+        --ink-muted: #4b587c;
+        --border: #d7e0f4;
+        --code-bg: #010736;
+        --code-border: #1e2d66;
+        --shadow-card: 0 8px 24px rgba(1, 7, 54, 0.05);
       }
+
+      html[data-theme="dark"] {
+        --bg: #010736;
+        --bg-alt: #081147;
+        --surface: #0d1852;
+        --surface-muted: #162468;
+        --ink: #f3f6ff;
+        --ink-muted: #a6b4db;
+        --border: #233378;
+        --code-bg: #060d38;
+        --code-border: #253668;
+        --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.36);
+      }
+
       html {
         scroll-behavior: smooth;
       }
+
       body {
-        background-color: var(--idn-surface);
-        color: var(--idn-on-surface);
-        font-family: "Alata", sans-serif;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        transition: background-color 0.25s ease, color 0.25s ease;
       }
-      .font-display,
-      .font-headline,
-      .font-title,
-      .font-label {
-        font-family: "Instrument Sans", sans-serif;
+
+      .font-mono-dev {
+        font-family: "JetBrains Mono", monospace;
       }
-      .font-mono-code {
-        font-family: "Source Code Pro", monospace;
-        font-variant-numeric: tabular-nums;
+
+      .lucide {
+        width: 1.05em;
+        height: 1.05em;
+        vertical-align: -0.15em;
+        stroke-width: 2;
       }
-      .material-symbols-outlined {
-        display: inline-block;
-        width: 1em;
-        height: 1em;
-        line-height: 1 !important;
-        box-sizing: content-box;
-        overflow: hidden;
-        white-space: nowrap;
-        direction: ltr;
-        vertical-align: middle;
-      }
-      .idn-bg-primary {
-        background-color: var(--idn-primary) !important;
-        color: #ffffff !important;
-      }
-      .idn-text-primary {
-        color: var(--idn-primary) !important;
-      }
-      .idn-text-primary-container {
-        color: var(--idn-primary-container) !important;
-      }
-      .idn-bg-primary-container {
-        background-color: var(--idn-primary-container) !important;
-        color: var(--idn-on-primary-container) !important;
-      }
-      .idn-bg-accent {
-        background-color: var(--idn-accent) !important;
-        color: var(--idn-on-accent) !important;
-      }
-      .idn-text-accent {
-        color: var(--idn-accent) !important;
-      }
-      .idn-bg-accent-container {
-        background-color: var(--idn-accent-container) !important;
-        color: var(--idn-on-accent-container) !important;
-      }
-      .idn-bg-surface {
-        background-color: var(--idn-surface) !important;
-      }
-      .idn-bg-surface-container {
-        background-color: var(--idn-surface-container) !important;
-      }
-      .idn-border-outline {
-        border: 1px solid var(--idn-outline-variant) !important;
-      }
-      .idn-text-muted {
-        color: var(--idn-on-surface-variant) !important;
-      }
+
       section[id] {
-        scroll-margin-top: 80px;
+        scroll-margin-top: 94px;
+      }
+
+      /* Floating Navbar */
+      .floating-nav-wrap {
+        position: sticky;
+        top: 12px;
+        z-index: 1040;
+        padding: 0 12px;
+      }
+
+      .floating-nav {
+        background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 10px 28px rgba(1, 7, 54, 0.1);
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0.45rem 0.9rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        background: linear-gradient(135deg, var(--navy-deep), var(--royal));
+        color: #ffffff;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+
+      .nav-link-custom {
+        color: var(--ink-muted);
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 0.4rem 0.85rem;
+        border-radius: 8px;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .nav-link-custom:hover,
+      .nav-link-custom.active {
+        color: var(--royal);
+        background-color: var(--surface-muted);
+      }
+
+      html[data-theme="dark"] .nav-link-custom:hover,
+      html[data-theme="dark"] .nav-link-custom.active {
+        color: var(--cream);
+      }
+
+      .year-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--royal);
+        background-color: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.32rem 0.7rem;
+      }
+
+      html[data-theme="dark"] .year-pill {
+        color: var(--cream);
+      }
+
+      .theme-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background-color: var(--surface-muted);
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      .theme-btn:hover {
+        border-color: var(--royal);
+        transform: scale(1.06);
+      }
+
+      .theme-btn:active {
+        transform: scale(0.92);
+      }
+
+      .theme-btn i,
+      .theme-btn svg {
+        display: inline-block;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+      }
+
+      .theme-btn.is-animating i,
+      .theme-btn.is-animating svg {
+        transform: rotate(360deg) scale(1.15);
+      }
+
+      /* Shared Typography & Badges */
+      .eyebrow-mono {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--royal);
+      }
+
+      html[data-theme="dark"] .eyebrow-mono {
+        color: var(--cream);
+      }
+
+      .pill-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--royal);
+        background-color: color-mix(in srgb, var(--royal) 10%, var(--surface));
+        border: 1px solid color-mix(in srgb, var(--royal) 25%, var(--border));
+        border-radius: 6px;
+        padding: 0.32rem 0.75rem;
+      }
+
+      html[data-theme="dark"] .pill-tag {
+        color: var(--cream);
+        background-color: color-mix(in srgb, var(--royal) 28%, var(--surface));
+      }
+
+      /* Buttons */
+      .btn-royal {
+        background-color: var(--royal);
+        color: #ffffff;
+        border: 1px solid transparent;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 0.6rem 1.2rem;
+        transition: background-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .btn-royal:hover {
+        background-color: var(--royal-hover);
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      .btn-outline-blue {
+        background-color: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 0.6rem 1.2rem;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .btn-outline-blue:hover {
+        background-color: var(--surface-muted);
+        border-color: var(--royal);
+        color: var(--ink);
+      }
+
+      /* Hero */
+      .hero-section {
+        background: radial-gradient(circle at 86% 20%, color-mix(in srgb, var(--royal) 14%, transparent), transparent 46%);
+      }
+
+      .hero-title {
+        font-size: clamp(3rem, 7vw, 5rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 0.96;
+      }
+
+      .hero-accent-bar {
+        display: inline-block;
+        width: 0.2em;
+        height: 0.2em;
+        border-radius: 3px;
+        background-color: var(--royal);
+        margin-left: 0.08em;
+      }
+
+      /* Code Panel */
+      .code-panel {
+        background-color: var(--code-bg);
+        border: 1px solid var(--code-border);
+        border-radius: 10px;
+        color: #e2e9ff;
+        box-shadow: 0 18px 40px rgba(1, 7, 54, 0.2);
+      }
+
+      .code-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .tok-comment { color: #7e8ec2; }
+      .tok-key { color: #93b4ff; }
+      .tok-prop { color: #faf0c8; }
+      .tok-str { color: #7dd3fc; }
+
+      /* Surface & Cards */
+      .surface-card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .section-divider {
+        border-top: 1px solid var(--border);
+      }
+
+      .about-quote {
+        border-left: 3px solid var(--royal);
+        padding-left: 1rem;
+        color: var(--ink-muted);
+      }
+
+      /* Org Chart Tree */
+      .org-node {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .org-role {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .org-pill {
+        background-color: var(--royal);
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.92rem;
+        padding: 0.48rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 6px 14px rgba(48, 92, 222, 0.22);
+        min-width: 156px;
+        text-align: center;
+      }
+
+      .org-pill-lead {
+        background-color: var(--navy-deep);
+        color: var(--cream);
+        border: 1px solid var(--navy-soft);
+      }
+
+      html[data-theme="dark"] .org-pill-lead {
+        background-color: var(--cream);
+        color: var(--navy-deep);
+      }
+
+      .org-line-v {
+        width: 1px;
+        height: 22px;
+        background-color: var(--border);
+        margin: 0 auto;
+      }
+
+      .org-branch-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        padding-top: 20px;
+      }
+
+      .org-branch-row::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 25%;
+        right: 25%;
+        height: 1px;
+        background-color: var(--border);
+      }
+
+      .org-branch-item {
+        position: relative;
+        display: flex;
+        justify-content: center;
+      }
+
+      .org-branch-item::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        width: 1px;
+        height: 20px;
+        background-color: var(--border);
+      }
+
+      @media (max-width: 575.98px) {
+        .org-branch-row {
+          grid-template-columns: 1fr;
+          padding-top: 12px;
+          gap: 1rem;
+        }
+        .org-branch-row::before,
+        .org-branch-item::before {
+          display: none;
+        }
+      }
+
+      .member-chip {
+        background-color: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      .member-avatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        background-color: color-mix(in srgb, var(--royal) 15%, var(--surface));
+        color: var(--royal);
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      html[data-theme="dark"] .member-avatar {
+        color: var(--cream);
+      }
+
+      /* Documentation Cards */
+      .doc-thumb {
+        height: 170px;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--royal) 10%, var(--surface-muted)), var(--surface-muted));
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .doc-card {
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      .doc-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--royal);
+      }
+
+      /* Menfess */
+      .menfess-input {
+        background-color: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 0.92rem;
+      }
+
+      .menfess-input:focus {
+        background-color: var(--surface);
+        color: var(--ink);
+        border-color: var(--royal);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--royal) 22%, transparent);
+      }
+
+      .react-btn {
+        border: 1px solid var(--border);
+        background-color: var(--bg);
+        border-radius: 6px;
+        padding: 0.15rem 0.45rem;
+        font-size: 0.82rem;
+        line-height: 1.3;
+      }
+
+      .react-btn:hover {
+        border-color: var(--royal);
+      }
+
+      .comment-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        background-color: var(--royal);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.82rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .cat-pill {
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.16rem 0.5rem;
+        border-radius: 6px;
+        background-color: var(--surface-muted);
+        color: var(--royal);
+        border: 1px solid var(--border);
+      }
+
+      html[data-theme="dark"] .cat-pill {
+        color: var(--cream);
+      }
+
+      /* Large Footer */
+      .site-footer {
+        background-color: var(--navy-deep);
+        color: #dbe4ff;
+        border-top: 1px solid var(--navy-soft);
       }
     </style>
   </head>
   <body>
-    <!--Navbar-->
-    <nav class="navbar py-0 navbar-expand-lg " style="background-color: red; height: 100px;">
-        <div class="container">
-            <a href="#hero" class="navbar-brand d-flex align-items-center gap-2 ">
-                <img src="image/Boot_2_-removebg-preview.png" alt="" style="width: 90px;">
-            </a>
-            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav"        
-                aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto gap-3 text-center pt-4 pt-lg-0">
-                    <li class="nav-item ">
-                        <a class="nav-link text-primary-emphasis" href="#hero">Home</a>
-                    </li>
-                    <li class="nav-item ">
-                        <a class="nav-link text-primary" href="#pelajaran">Jadwal Pelajaran</a>
-                    </li>
-                    <li class="nav-item ">
-                        <a class="nav-link text-primary" href="#piket">Jadwal Piket</a>
-                    </li>
-                    <li class="nav-item ">
-                        <a class="nav-link text-primary" href="#struktur">Struktur Kelas</a>
-                    </li>
-                    <li class="nav-item ">
-                        <a class="nav-link text-primary" href="#guru">Guru Kelas</a>
-                    </li>
-                    <li class="nav-item ">
-                        <a class="nav-link text-primary" href="#galeri">Galeri Kelas</a>
-                    </li>
-                    <li class="nav-item ">
-                        <a class="nav-link text-primary" href="#manfess">Manfess</a>
-                    </li>
-                </ul>
+    <!-- Floating Navbar -->
+    <div class="floating-nav-wrap">
+      <nav class="navbar navbar-expand-lg floating-nav">
+        <div class="container-fluid px-1 px-lg-2">
+          <a href="#hero" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none me-0">
+            <span class="brand-mark font-mono-dev small">&lt;/&gt;</span>
+            <span class="fw-bold fs-6" style="color: var(--ink); letter-spacing: 0.03em;">X RPL B</span>
+          </a>
+
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i data-lucide="menu" style="width: 22px; height: 22px; color: var(--ink);"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto gap-1 my-2 my-lg-0 text-center" id="nav-links">
+              <li class="nav-item"><a class="nav-link-custom active d-inline-block" href="#hero">Home</a></li>
+              <li class="nav-item"><a class="nav-link-custom d-inline-block" href="#tentang">About</a></li>
+              <li class="nav-item"><a class="nav-link-custom d-inline-block" href="#pengurus">Structure</a></li>
+              <li class="nav-item"><a class="nav-link-custom d-inline-block" href="#dokumentasi">Gallery</a></li>
+              <li class="nav-item"><a class="nav-link-custom d-inline-block" href="jadwal.html">Schedule</a></li>
+              <li class="nav-item"><a class="nav-link-custom d-inline-block" href="#papan-kelas">Menfess</a></li>
+            </ul>
+
+            <div class="d-flex align-items-center justify-content-center gap-2">
+              <span class="year-pill">2026/2027</span>
+              <button
+                type="button"
+                id="theme-toggle"
+                class="theme-btn"
+                onclick="toggleTheme()"
+                aria-label="Toggle theme"
+                title="Toggle theme"
+              >
+                <i data-lucide="moon" style="width: 16px; height: 16px;"></i>
+              </button>
             </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Hero -->
+    <section id="hero" class="hero-section py-5">
+      <div class="container py-lg-5">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-lg-9" data-aos="fade-up" data-aos-duration="600">
+            <span class="pill-tag mb-3">
+              <i data-lucide="terminal"></i>
+              <span>SMK IDN Boarding School &bull; 2026/2027</span>
+            </span>
+            <h1 class="hero-title mb-3">
+              X RPL B<span class="hero-accent-bar" aria-hidden="true"></span>
+            </h1>
+            <p class="fs-5 mx-auto mb-4" style="color: var(--ink-muted); max-width: 600px; line-height: 1.6;">
+              Portal informasi kelas X RPL B untuk memantau jadwal pelajaran harian, mengenal pengurus kelas, dan mengirim pesan di papan kelas.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <a href="jadwal.html" class="btn btn-royal d-inline-flex align-items-center gap-2">
+                <i data-lucide="calendar"></i>
+                <span>View Schedule</span>
+              </a>
+              <a href="#tentang" class="btn btn-outline-blue d-inline-flex align-items-center gap-2">
+                <span>Explore Class</span>
+                <i data-lucide="arrow-down"></i>
+              </a>
+            </div>
+          </div>
         </div>
 
-    </nav>
-
-    <!-- hero -->
-    <section id="hero" class="py-4">
-      <div class="container">
-        <div class="row g-4 align-items-stretch">
-          <div class="col-lg-6" data-aos="fade-up" data-aos-duration="600">
-            <div class="idn-bg-primary rounded-3 p-4 h-100 d-flex flex-column justify-content-between gap-3 shadow-sm">
-              <div class="d-flex align-items-start justify-content-between gap-3">
-                <div>
-                  <span class="font-label small fw-semibold idn-text-primary-container d-block mb-1">
-                    KELAS BERIKUTNYA • X RPL B
-                  </span>
-                  <h1 id="next-subject-title" class="font-headline fw-bold h3 text-white mb-1">
-                    Basis Data Lanjut
-                  </h1>
-                  <p id="next-subject-countdown" class="font-mono-code small idn-text-primary-container mb-0">
-                    00:18:42 • 09:30 WIB
-                  </p>
-                </div>
-                <span class="d-inline-flex align-items-center justify-content-center rounded-3 idn-bg-accent flex-shrink-0" style="width: 48px; height: 48px;">
-                  <span class="material-symbols-outlined fs-4" aria-hidden="true">notifications_active</span>
-                </span>
+        <!-- Bento Quick Overview -->
+        <div class="row g-3" data-aos="fade-up" data-aos-delay="120" data-aos-duration="650">
+          <div class="col-md-4">
+            <div class="surface-card p-4 h-100 d-flex align-items-center gap-3">
+              <div class="d-inline-flex align-items-center justify-content-center rounded flex-shrink-0" style="width: 46px; height: 46px; background-color: color-mix(in srgb, var(--royal) 12%, transparent); color: var(--royal);">
+                <i data-lucide="users" style="width: 22px; height: 22px;"></i>
               </div>
-
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3 border-top border-white border-opacity-25">
-                <span class="small idn-text-primary-container">
-                  Pengingat otomatis 15 menit sebelum mulai
-                </span>
-                <button
-                  type="button"
-                  onclick="toggleReminder(document.getElementById('next-subject-title').textContent)"
-                  class="btn btn-sm idn-bg-accent font-label fw-semibold px-3 py-2 d-inline-flex align-items-center gap-1 border-0"
-                >
-                  <span class="material-symbols-outlined fs-6" aria-hidden="true">notifications_active</span>
-                  <span>Ingatkan Saya</span>
-                </button>
+              <div>
+                <span class="eyebrow-mono d-block">Active Students</span>
+                <span class="fw-bold fs-5">17 Siswa X RPL B</span>
               </div>
             </div>
           </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100" data-aos-duration="600">
-            <div class="row g-3 h-100">
-              <div class="col-6">
-                <div class="bg-white idn-border-outline rounded-3 p-4 h-100 d-flex flex-column justify-content-between shadow-sm">
-                  <span class="font-label small fw-semibold idn-text-muted">Kelas Ditampilkan</span>
-                  <p class="font-headline fw-bold h3 idn-text-primary my-2 mb-1">X RPL B</p>
-                  <span class="small idn-text-muted">Wali: Ustadzah Ratna</span>
+          <div class="col-md-4">
+            <div class="surface-card p-4 h-100 d-flex align-items-center gap-3">
+              <div class="d-inline-flex align-items-center justify-content-center rounded flex-shrink-0" style="width: 46px; height: 46px; background-color: color-mix(in srgb, var(--royal) 12%, transparent); color: var(--royal);">
+                <i data-lucide="user-check" style="width: 22px; height: 22px;"></i>
+              </div>
+              <div>
+                <span class="eyebrow-mono d-block">Homeroom Teacher</span>
+                <span class="fw-bold fs-5">Mr. Ammar</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <a href="jadwal.html" class="surface-card p-4 h-100 d-flex align-items-center justify-content-between gap-3 text-decoration-none" style="color: inherit;">
+              <div class="d-flex align-items-center gap-3">
+                <div class="d-inline-flex align-items-center justify-content-center rounded flex-shrink-0" style="width: 46px; height: 46px; background-color: var(--royal); color: #ffffff;">
+                  <i data-lucide="radio" style="width: 22px; height: 22px;"></i>
+                </div>
+                <div>
+                  <span class="eyebrow-mono d-block">Live Timetable</span>
+                  <span class="fw-bold fs-5">Open Schedule</span>
                 </div>
               </div>
-              <div class="col-6">
-                <div class="bg-white idn-border-outline rounded-3 p-4 h-100 d-flex flex-column justify-content-between shadow-sm">
-                  <span class="font-label small fw-semibold idn-text-muted">Pengingat Aktif</span>
-                  <p id="kpi-reminder-count" class="font-headline fw-bold h3 idn-text-primary my-2 mb-1">1 Jadwal</p>
-                  <span class="small idn-text-muted">Notifikasi perangkat aktif</span>
+              <i data-lucide="arrow-right" style="width: 20px; height: 20px; color: var(--royal);"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / About -->
+    <section id="tentang" class="py-5 section-divider">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-duration="600">
+            <span class="eyebrow-mono d-block mb-3">01 / ABOUT US</span>
+            <h2 class="display-6 fw-bold mb-3" style="letter-spacing: -0.025em; line-height: 1.15;">
+              Ruang tumbuh <span style="color: var(--royal);">siswa RPL B.</span>
+            </h2>
+            <p class="mb-3" style="color: var(--ink-muted); font-size: 1.02rem; line-height: 1.65;">
+              Kelas X RPL B di SMK IDN Boarding School memadukan pembelajaran rekayasa perangkat lunak, bahasa Inggris, dan pembinaan karakter dalam keseharian kelas.
+            </p>
+            <blockquote class="about-quote mb-4 small" style="line-height: 1.6;">
+              Setiap proyek yang dikerjakan di kelas menjadi langkah awal kami memahami cara membangun solusi teknologi yang rapi dan bermanfaat.
+            </blockquote>
+            <a href="about.html" class="btn btn-royal d-inline-flex align-items-center gap-2">
+              <span>See More</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="120" data-aos-duration="700">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="surface-card p-4 h-100">
+                  <i data-lucide="code-2" class="d-block mb-2" style="width: 24px; height: 24px; color: var(--royal);"></i>
+                  <span class="eyebrow-mono d-block mb-1">Major</span>
+                  <div class="fw-bold">Rekayasa Perangkat Lunak</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="surface-card p-4 h-100">
+                  <i data-lucide="user-check" class="d-block mb-2" style="width: 24px; height: 24px; color: var(--royal);"></i>
+                  <span class="eyebrow-mono d-block mb-1">Wali Kelas</span>
+                  <div class="fw-bold">Mr. Ammar</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="surface-card p-4 h-100">
+                  <i data-lucide="calendar-days" class="d-block mb-2" style="width: 24px; height: 24px; color: var(--royal);"></i>
+                  <span class="eyebrow-mono d-block mb-1">Active Days</span>
+                  <div class="fw-bold">Senin – Sabtu</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="surface-card p-4 h-100">
+                  <i data-lucide="layers" class="d-block mb-2" style="width: 24px; height: 24px; color: var(--royal);"></i>
+                  <span class="eyebrow-mono d-block mb-1">Core Subjects</span>
+                  <div class="fw-bold">IT, English, Diniyyah &amp; BK</div>
                 </div>
               </div>
             </div>
@@ -224,392 +694,311 @@
         </div>
       </div>
     </section>
-    
-    <!-- about us -->
-    <section id="about-us" class="about-section py-5">
-      <style>
-        .about-section {
-          background-color: #f8fafc;
-          scroll-margin-top: 72px;
-        }
-        .about-card {
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .about-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 0.75rem 1.5rem rgba(13, 110, 253, 0.08) !important;
-        }
-      </style>
+
+    <!-- Pengurus & Semua Siswa -->
+    <section id="pengurus" class="py-5 section-divider" style="background-color: var(--bg-alt);">
       <div class="container py-lg-4">
-        <div class="row justify-content-center text-center mb-5">
-          <div class="col-lg-8">
-            <span
-              data-aos="fade-up"
-              data-aos-duration="500"
-              class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3 fw-semibold"
-            >
-              Tentang Kami
-            </span>
-            <h2
-              data-aos="fade-up"
-              data-aos-delay="100"
-              data-aos-duration="600"
-              class="display-6 fw-bold text-dark mb-3"
-            >
-              Kelas <span class="text-primary">X RPL B</span>
-            </h2>
-            <p
-              data-aos="fade-up"
-              data-aos-delay="200"
-              data-aos-duration="700"
-              class="text-secondary lead mb-0"
-            >
-              [Placeholder] Ruang kolaborasi, belajar pemrograman, dan tumbuh bersama sebagai generasi pengembang perangkat lunak yang kreatif dan solid.
-            </p>
-          </div>
+        <div class="text-center mb-4" data-aos="fade-up" data-aos-duration="600">
+          <span class="pill-tag mb-3">
+            <i data-lucide="network"></i>
+            <span>Class Structure</span>
+          </span>
+          <h2 class="fw-bold h2 mb-2" style="letter-spacing: -0.025em;">Struktur &amp; Anggota Kelas</h2>
+          <p class="small mb-0" style="color: var(--ink-muted);">
+            Susunan lengkap kelas X RPL B mulai dari wali kelas, pengurus inti, hingga seluruh member.
+          </p>
         </div>
 
-        <div class="row align-items-center g-4 g-lg-5 mb-5">
-          <div
-            class="col-lg-6"
-            data-aos="fade-right"
-            data-aos-duration="800"
-          >
-            <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
-              <div class="card-body p-4 p-md-5 text-center bg-primary bg-opacity-10">
-                <div class="py-4">
-                  <i class="bi bi-people-fill text-primary display-1 mb-3 d-block"></i>
-                  <h5 class="fw-bold text-dark mb-1">Foto Bersama Kelas X RPL B</h5>
-                  <p class="text-secondary small mb-0">
-                    [Placeholder: ganti dengan foto kelas atau ilustrasi tim]
-                  </p>
-                </div>
+        <div class="surface-card p-4 p-md-5 mx-auto" style="max-width: 960px;" data-aos="fade-up" data-aos-delay="100" data-aos-duration="650">
+          <!-- Wali Kelas Banner -->
+          <div class="p-3 p-md-4 rounded mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid)); color: #ffffff;">
+            <div class="d-flex align-items-center gap-3">
+              <div class="d-inline-flex align-items-center justify-content-center rounded" style="width: 48px; height: 48px; background-color: var(--royal); color: #ffffff;">
+                <i data-lucide="graduation-cap" style="width: 24px; height: 24px;"></i>
+              </div>
+              <div>
+                <span class="font-mono-dev small d-block" style="color: var(--cream);">WALI KELAS X RPL B</span>
+                <span class="fw-bold fs-5">Mr. Ammar</span>
+              </div>
+            </div>
+            <span class="badge font-mono-dev px-3 py-2" style="background-color: rgba(255, 255, 255, 0.12); color: var(--cream); border-radius: 6px;">
+              Homeroom Advisor
+            </span>
+          </div>
+
+          <!-- Pengurus Inti Grid -->
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+              <div class="p-3 rounded h-100" style="background-color: var(--bg); border: 1px solid var(--border);">
+                <span class="eyebrow-mono d-block mb-1">Ketua Kelas</span>
+                <div class="fw-bold fs-6">Alby</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="p-3 rounded h-100" style="background-color: var(--bg); border: 1px solid var(--border);">
+                <span class="eyebrow-mono d-block mb-1">Wakil Ketua</span>
+                <div class="fw-bold fs-6">Reiner</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="p-3 rounded h-100" style="background-color: var(--bg); border: 1px solid var(--border);">
+                <span class="eyebrow-mono d-block mb-1">Sekretaris</span>
+                <div class="fw-bold fs-6">Nafiz</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="p-3 rounded h-100" style="background-color: var(--bg); border: 1px solid var(--border);">
+                <span class="eyebrow-mono d-block mb-1">Bendahara</span>
+                <div class="fw-bold fs-6">Damar</div>
               </div>
             </div>
           </div>
 
-          <div
-            class="col-lg-6"
-            data-aos="fade-left"
-            data-aos-duration="800"
-          >
-            <h3 class="fw-bold text-dark mb-3">
-              Siapa Kami?
-            </h3>
-            <p class="text-secondary mb-3">
-              [Placeholder] Kelas X RPL B adalah bagian dari jurusan Rekayasa Perangkat Lunak yang berfokus pada pengembangan website, aplikasi, dan pemecahan masalah berbasis teknologi. Di kelas ini, setiap siswa saling mendukung dalam belajar coding, desain antarmuka, maupun kerja tim.
-            </p>
-            <p class="text-secondary mb-4">
-              [Placeholder] Website kelas ini dibuat sebagai pusat informasi bersama—mulai dari pengumuman, jadwal pelajaran, hingga aktivitas kelas agar semua anggota tetap terhubung dan terorganisir.
-            </p>
-
-            <div class="row g-3">
-              <div class="col-sm-6">
-                <div class="d-flex align-items-center p-3 bg-white rounded-3 shadow-sm border border-light-subtle">
-                  <div class="flex-shrink-0 bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3">
-                    <i class="bi bi-mortarboard-fill fs-5"></i>
-                  </div>
-                  <div>
-                    <div class="small text-secondary">Jurusan</div>
-                    <div class="fw-semibold text-dark">Rekayasa Perangkat Lunak</div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="d-flex align-items-center p-3 bg-white rounded-3 shadow-sm border border-light-subtle">
-                  <div class="flex-shrink-0 bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3">
-                    <i class="bi bi-person-badge-fill fs-5"></i>
-                  </div>
-                  <div>
-                    <div class="small text-secondary">Wali Kelas</div>
-                    <div class="fw-semibold text-dark">[Nama Wali Kelas]</div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="d-flex align-items-center p-3 bg-white rounded-3 shadow-sm border border-light-subtle">
-                  <div class="flex-shrink-0 bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3">
-                    <i class="bi bi-people fs-5"></i>
-                  </div>
-                  <div>
-                    <div class="small text-secondary">Jumlah Siswa</div>
-                    <div class="fw-semibold text-dark">[XX] Siswa</div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="d-flex align-items-center p-3 bg-white rounded-3 shadow-sm border border-light-subtle">
-                  <div class="flex-shrink-0 bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3">
-                    <i class="bi bi-calendar-event fs-5"></i>
-                  </div>
-                  <div>
-                    <div class="small text-secondary">Tahun Ajaran</div>
-                    <div class="fw-semibold text-dark">2026 / 2027</div>
-                  </div>
-                </div>
-              </div>
+          <!-- Level 4: Members -->
+          <div class="pt-4 border-top" style="border-color: var(--border) !important;">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <span class="eyebrow-mono">CLASS MEMBERS (13 SISWA)</span>
+              <span class="font-mono-dev small" style="color: var(--ink-muted);">X RPL B</span>
             </div>
+            <div class="row g-2" id="member-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dokumentasi Kelas -->
+    <section id="dokumentasi" class="py-5 section-divider" style="background-color: var(--bg-alt);">
+      <div class="container py-lg-4">
+        <div class="row align-items-end justify-content-between g-3 mb-4" data-aos="fade-up" data-aos-duration="600">
+          <div class="col-lg-7">
+            <span class="pill-tag mb-3">
+              <i data-lucide="camera"></i>
+              <span>Class Gallery</span>
+            </span>
+            <h2 class="fw-bold h2 mb-2" style="letter-spacing: -0.025em;">Arsip Kegiatan &amp; Dokumentasi</h2>
+            <p class="small mb-0" style="color: var(--ink-muted);">
+              Kumpulan dokumentasi kegiatan belajar, acara kebersamaan, dan proyek kelas X RPL B.
+            </p>
+          </div>
+          <div class="col-lg-auto">
+            <a href="jadwal.html" class="btn btn-royal btn-sm d-inline-flex align-items-center gap-2">
+              <i data-lucide="radio"></i>
+              <span>Check Live Schedule</span>
+            </a>
           </div>
         </div>
 
         <div class="row g-4">
-          <div
-            class="col-md-6"
-            data-aos="fade-up"
-            data-aos-delay="100"
-            data-aos-duration="700"
-          >
-            <div class="card about-card h-100 border-0 shadow-sm rounded-4 p-2">
-              <div class="card-body p-4">
-                <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-3 p-3 mb-3">
-                  <i class="bi bi-eye-fill fs-4"></i>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="50" data-aos-duration="600">
+            <article class="surface-card doc-card overflow-hidden h-100">
+              <div class="doc-thumb">
+                <div class="text-center px-3">
+                  <i data-lucide="languages" class="d-block mx-auto mb-2" style="width: 36px; height: 36px; color: var(--royal);"></i>
+                  <span class="font-mono-dev small" style="color: var(--ink-muted);">[Placeholder Foto KBM]</span>
                 </div>
-                <h4 class="fw-bold text-dark mb-2">Visi Kelas</h4>
-                <p class="text-secondary mb-0">
-                  [Placeholder] Menjadi kelas RPL yang unggul dalam keterampilan teknologi, aktif berkolaborasi, berkarakter baik, dan siap menghadapi tantangan dunia digital.
+              </div>
+              <div class="p-3 p-md-4">
+                <h3 class="fw-bold h6 mb-1">KBM Inggris</h3>
+                <p class="small mb-0" style="color: var(--ink-muted);">
+                  Suasana belajar Bahasa Inggris bersama Mr. Ahmad Mustazar di kelas.
                 </p>
               </div>
-            </div>
+            </article>
           </div>
 
-          <div
-            class="col-md-6"
-            data-aos="fade-up"
-            data-aos-delay="250"
-            data-aos-duration="700"
-          >
-            <div class="card about-card h-100 border-0 shadow-sm rounded-4 p-2">
-              <div class="card-body p-4">
-                <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-3 p-3 mb-3">
-                  <i class="bi bi-rocket-takeoff-fill fs-4"></i>
-                </div>
-                <h4 class="fw-bold text-dark mb-2">Misi Kelas</h4>
-                <ul class="text-secondary ps-3 mb-0">
-                  <li class="mb-1">[Placeholder] Membangun budaya belajar coding dan diskusi yang suportif.</li>
-                  <li class="mb-1">[Placeholder] Mengasah kreativitas melalui proyek web dan perangkat lunak bersama.</li>
-                  <li>[Placeholder] Menjaga kekompakan, kedisiplinan, dan tanggung jawab di dalam kelas.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- news -->
-    <section id="pengumuman" class="py-4">
-      <div class="container">
-        <div class="bg-white idn-border-outline rounded-3 p-4 shadow-sm" data-aos="fade-up" data-aos-duration="600">
-          <div class="row g-4 align-items-center">
-            <div class="col-lg-4">
-              <div class="rounded-3 overflow-hidden idn-border-outline idn-bg-surface-container d-flex align-items-center justify-content-center" style="height: 224px;">
-                <img
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrAr3-cL0kTTDl-PT-qIA-ps03FZjd6BLdUEKpinN8wgSKA4bKQu0rarS-HD-aa_39SxynbWhFatagf0L-1Ji-xYgAr4yduL7RyWmNWEKx4PJ-_DnIjF0f2PP5Lj1KToqPsH8rCCR1FcbSo0mzvfsI4x3o1GlspuJQD2bbVtc3xm3h-PLhegRODB07pjF1yyK1NnIpusoLX6deHfBQn6VrdVUR0bO2oEW7Ox8sjFm38-P7r8eG67UuUkb9RNOU_MXg"
-                  alt="Guru IDNBS memandu pembelajaran daring"
-                  class="w-100 h-100 object-fit-cover"
-                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('d-none');"
-                />
-                <div class="d-none text-center p-4">
-                  <span class="material-symbols-outlined idn-text-primary fs-1 d-block mb-2" aria-hidden="true">campaign</span>
-                  <span class="font-label small fw-semibold idn-text-muted">Pengumuman Sekolah IDNBS</span>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="120" data-aos-duration="600">
+            <article class="surface-card doc-card overflow-hidden h-100">
+              <div class="doc-thumb">
+                <div class="text-center px-3">
+                  <i data-lucide="users" class="d-block mx-auto mb-2" style="width: 36px; height: 36px; color: var(--royal);"></i>
+                  <span class="font-mono-dev small" style="color: var(--ink-muted);">[Placeholder Foto Kebersamaan]</span>
                 </div>
               </div>
-            </div>
-
-            <div class="col-lg-8 d-flex flex-column gap-3">
-              <div>
-                <span class="font-label small fw-semibold idn-text-primary d-block mb-1">PENGUMUMAN SEKOLAH</span>
-                <h2 class="font-headline fw-bold h4 mb-2">
-                  Persiapan Penilaian Tengah Semester &amp; Sinkronisasi Kelas
-                </h2>
-                <p class="idn-text-muted mb-0">
-                  Siswa diharapkan memeriksa jadwal setiap pagi pukul 07:00 WIB dan mengaktifkan pengingat kelas.
+              <div class="p-3 p-md-4">
+                <h3 class="fw-bold h6 mb-1">Buka Bersama</h3>
+                <p class="small mb-0" style="color: var(--ink-muted);">
+                  Momen kebersamaan kelas X RPL B saat acara buka bersama.
                 </p>
               </div>
+            </article>
+          </div>
 
-              <div class="row g-2">
-                <div class="col-md-4">
-                  <div class="p-3 rounded idn-bg-surface-container idn-border-outline d-flex align-items-start gap-2 h-100">
-                    <span class="material-symbols-outlined idn-text-accent fs-5 flex-shrink-0" aria-hidden="true">notifications_active</span>
-                    <span class="small">Pengingat otomatis 15 menit sebelum mulai</span>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="p-3 rounded idn-bg-surface-container idn-border-outline d-flex align-items-start gap-2 h-100">
-                    <span class="material-symbols-outlined idn-text-primary fs-5 flex-shrink-0" aria-hidden="true">visibility</span>
-                    <span class="small">Akses pantau lintas kelas (Lihat Saja)</span>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="p-3 rounded idn-bg-surface-container idn-border-outline d-flex align-items-start gap-2 h-100">
-                    <span class="material-symbols-outlined idn-text-primary fs-5 flex-shrink-0" aria-hidden="true">verified</span>
-                    <span class="small">Piket &amp; struktur kelas selalu terbarukan</span>
-                  </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="190" data-aos-duration="600">
+            <article class="surface-card doc-card overflow-hidden h-100">
+              <div class="doc-thumb">
+                <div class="text-center px-3">
+                  <i data-lucide="square-code" class="d-block mx-auto mb-2" style="width: 36px; height: 36px; color: var(--royal);"></i>
+                  <span class="font-mono-dev small" style="color: var(--ink-muted);">[Placeholder Foto Project]</span>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- lesson timeable -->
-    <section id="pelajaran" class="py-4">
-      <div class="container">
-        <div class="bg-white idn-border-outline rounded-3 p-4 shadow-sm" data-aos="fade-up" data-aos-duration="600">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-            <div>
-              <span class="font-label small fw-semibold idn-text-primary d-block mb-1">JADWAL PELAJARAN</span>
-              <h2 class="font-headline fw-bold h4 mb-0">Jadwal Kelas X RPL B</h2>
-            </div>
-
-            <div role="tablist" aria-label="Pilih hari" class="d-inline-flex flex-wrap gap-1 p-1 idn-bg-surface-container rounded-3">
-              <button type="button" role="tab" aria-selected="true" onclick="selectDay('senin', this)" class="day-tab btn btn-sm idn-bg-primary font-label fw-semibold px-3 py-1 border-0">Senin</button>
-              <button type="button" role="tab" aria-selected="false" onclick="selectDay('selasa', this)" class="day-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Selasa</button>
-              <button type="button" role="tab" aria-selected="false" onclick="selectDay('rabu', this)" class="day-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Rabu</button>
-              <button type="button" role="tab" aria-selected="false" onclick="selectDay('kamis', this)" class="day-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Kamis</button>
-              <button type="button" role="tab" aria-selected="false" onclick="selectDay('jumat', this)" class="day-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Jumat</button>
-            </div>
-          </div>
-
-          <div id="student-schedule-grid" class="row g-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- manfess -->
-    <section id="manfess" class="py-4">
-      <div class="container">
-        <div class="row g-4 align-items-stretch">
-          <div class="col-lg-5" data-aos="fade-up" data-aos-duration="600">
-            <div class="bg-white idn-border-outline rounded-3 p-4 h-100 d-flex flex-column justify-content-between gap-3 shadow-sm">
-              <div>
-                <span class="font-label small fw-semibold idn-text-primary d-block mb-1">SUARA SISWA &amp; ASPIRASI</span>
-                <h2 class="font-headline fw-bold h4 mb-1">Kirim Menfess Anonim</h2>
-                <p class="small idn-text-muted mb-0">
-                  Sampaikan pesan, apresiasi, atau saran untuk kelas X RPL B secara santai dan sopan.
+              <div class="p-3 p-md-4">
+                <h3 class="fw-bold h6 mb-1">Ngoding Bareng</h3>
+                <p class="small mb-0" style="color: var(--ink-muted);">
+                  Diskusi, debug bareng, dan ngerjain project web kelas.
                 </p>
               </div>
-
-              <form onsubmit="handleManfess(event)" class="d-flex flex-column gap-3">
-                <div class="row g-2">
-                  <div class="col-sm-6">
-                    <label for="manfess-category" class="form-label font-label small fw-semibold idn-text-muted mb-1">Kategori</label>
-                    <select id="manfess-category" class="form-select form-select-sm idn-bg-surface idn-border-outline">
-                      <option value="Aspirasi">Aspirasi Kelas</option>
-                      <option value="Apresiasi">Salam &amp; Apresiasi</option>
-                      <option value="Rahasia">Pesan Rahasia</option>
-                    </select>
-                  </div>
-                  <div class="col-sm-6">
-                    <label for="manfess-from" class="form-label font-label small fw-semibold idn-text-muted mb-1">Dari (Samaran)</label>
-                    <input id="manfess-from" type="text" placeholder="Contoh: Anonim X" class="form-control form-control-sm idn-bg-surface idn-border-outline" />
-                  </div>
-                </div>
-
-                <div>
-                  <label for="manfess-to" class="form-label font-label small fw-semibold idn-text-muted mb-1">Ditujukan Untuk</label>
-                  <input id="manfess-to" type="text" placeholder="Contoh: Pengurus Kelas / Teman Sebangku" class="form-control form-control-sm idn-bg-surface idn-border-outline" />
-                </div>
-
-                <div>
-                  <label for="manfess-msg" class="form-label font-label small fw-semibold idn-text-muted mb-1">Isi Pesan</label>
-                  <textarea id="manfess-msg" rows="3" required placeholder="Tulis pesan atau saran kamu di sini..." class="form-control form-control-sm idn-bg-surface idn-border-outline"></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-sm idn-bg-primary font-label fw-semibold w-100 py-2 border-0 d-inline-flex align-items-center justify-content-center gap-1">
-                  <span class="material-symbols-outlined fs-6" aria-hidden="true">send</span>
-                  <span>Kirim Menfess</span>
-                </button>
-              </form>
-            </div>
-          </div>
-
-          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100" data-aos-duration="600">
-            <div class="bg-white idn-border-outline rounded-3 p-4 h-100 d-flex flex-column gap-3 shadow-sm">
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <div>
-                  <div class="d-flex align-items-center gap-2 mb-1">
-                    <span class="font-label small fw-semibold idn-text-primary">PAPAN MENFESS</span>
-                    <span id="manfess-count" class="badge rounded-pill idn-bg-primary-container font-mono-code">4 Pesan</span>
-                  </div>
-                  <h2 class="font-headline fw-bold h4 mb-0">Dinding Pesan X RPL B</h2>
-                </div>
-
-                <div role="tablist" aria-label="Filter menfess" class="d-inline-flex flex-wrap gap-1 p-1 idn-bg-surface-container rounded-3">
-                  <button type="button" role="tab" aria-selected="true" onclick="filterManfess('all', this)" class="manfess-tab btn btn-sm idn-bg-primary font-label fw-semibold px-3 py-1 border-0">Semua</button>
-                  <button type="button" role="tab" aria-selected="false" onclick="filterManfess('Aspirasi', this)" class="manfess-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Aspirasi</button>
-                  <button type="button" role="tab" aria-selected="false" onclick="filterManfess('Apresiasi', this)" class="manfess-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Apresiasi</button>
-                  <button type="button" role="tab" aria-selected="false" onclick="filterManfess('Rahasia', this)" class="manfess-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0">Rahasia</button>
-                </div>
-              </div>
-
-              <div id="manfess-list" class="row g-3"></div>
-            </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- report -->
-    <section id="report" class="py-4 pb-5">
-      <div class="container">
-        <div class="row g-4 align-items-stretch">
-          <div class="col-lg-7" data-aos="fade-up" data-aos-duration="600">
-            <div class="bg-white idn-border-outline rounded-3 p-4 h-100 d-flex flex-column justify-content-between gap-3 shadow-sm">
-              <div>
-                <span class="font-label small fw-semibold idn-text-primary d-block mb-1">PENDAFTARAN EKSKUL &amp; KELAS TAMBAHAN</span>
-                <h2 class="font-headline fw-bold h4 mb-0">Daftar Kelas Pengayaan IDNBS</h2>
-              </div>
+    <!-- Papan Kelas (Menfess & Curhat Box) -->
+    <section id="papan-kelas" class="py-5 section-divider">
+      <div class="container py-lg-4">
+        <div class="text-center mb-4" data-aos="fade-up" data-aos-duration="600">
+          <span class="pill-tag mb-3">
+            <i data-lucide="message-square-heart"></i>
+            <span>Menfess &amp; Curhat Box</span>
+          </span>
+          <h2 class="fw-bold h2 mb-2" style="letter-spacing: -0.025em;">Papan Pesan Kelas X RPL B</h2>
+          <p class="small mb-0" style="color: var(--ink-muted);">
+            Tulis aspirasi, apresiasi, atau pesan singkat untuk teman sekelas secara terbuka atau anonim.
+          </p>
+        </div>
 
-              <form onsubmit="handleDaftar(event)" class="row g-2 align-items-end">
-                <div class="col-sm-4">
-                  <label for="daftar-club" class="form-label font-label small fw-semibold idn-text-muted mb-1">Pilih Program</label>
-                  <select id="daftar-club" class="form-select form-select-sm idn-bg-surface idn-border-outline">
-                    <option>Klub Algoritma</option>
-                    <option>Desain UI/UX</option>
-                    <option>Bahasa Arab &amp; Inggris</option>
+        <div class="mx-auto" style="max-width: 760px;">
+          <!-- Form Menfess -->
+          <div class="surface-card p-4 mb-4" data-aos="fade-up" data-aos-delay="80" data-aos-duration="600">
+            <form id="menfess-form" onsubmit="submitMenfess(event)">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="menfess-name" class="form-label eyebrow-mono mb-1">
+                    NAMA / SAMARAN <span class="text-lowercase">(kosongin = anonim)</span>
+                  </label>
+                  <input
+                    id="menfess-name"
+                    type="text"
+                    maxlength="40"
+                    placeholder="Nama atau samaran"
+                    class="form-control menfess-input"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="menfess-category" class="form-label eyebrow-mono mb-1">KATEGORI</label>
+                  <select id="menfess-category" class="form-select menfess-input">
+                    <option value="Menfess Rahasia">Menfess Rahasia</option>
+                    <option value="Pesan">Pesan</option>
+                    <option value="Apresiasi">Apresiasi</option>
+                    <option value="Curhat">Curhat</option>
                   </select>
                 </div>
-                <div class="col-sm-4">
-                  <label for="daftar-note" class="form-label font-label small fw-semibold idn-text-muted mb-1">Catatan Minat</label>
-                  <input id="daftar-note" type="text" placeholder="Contoh: Persiapan LKS" class="form-control form-control-sm idn-bg-surface idn-border-outline" />
+              </div>
+
+              <div class="mb-2">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                  <label for="menfess-text" class="form-label eyebrow-mono mb-0">
+                    ISI PESAN / MENFESS *
+                  </label>
+                  <div class="d-flex align-items-center gap-1">
+                    <span class="small me-1" style="color: var(--ink-muted); font-size: 0.75rem;">Add Reaction:</span>
+                    <button type="button" class="react-btn" onclick="addEmoji('❤️')">❤️</button>
+                    <button type="button" class="react-btn" onclick="addEmoji('😂')">😂</button>
+                    <button type="button" class="react-btn" onclick="addEmoji('🔥')">🔥</button>
+                    <button type="button" class="react-btn" onclick="addEmoji('👏')">👏</button>
+                    <button type="button" class="react-btn" onclick="addEmoji('✨')">✨</button>
+                  </div>
                 </div>
-                <div class="col-sm-4">
-                  <button type="submit" class="btn btn-sm idn-bg-primary font-label fw-semibold w-100 py-2 border-0">
-                    Kirim Pendaftaran
-                  </button>
-                </div>
-              </form>
-            </div>
+                <textarea
+                  id="menfess-text"
+                  rows="3"
+                  maxlength="400"
+                  required
+                  placeholder="Tulis pesanmu di sini..."
+                  class="form-control menfess-input"
+                  oninput="updateCharCount()"
+                ></textarea>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between mb-3" style="font-size: 0.75rem; color: var(--ink-muted);">
+                <span>Maksimal 400 karakter. Komentar tampil untuk semua pengunjung.</span>
+                <span class="font-mono-dev" id="char-count">0/400</span>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top" style="border-color: var(--border) !important;">
+                <span class="font-mono-dev d-inline-flex align-items-center gap-1" style="font-size: 0.75rem; color: var(--ink-muted);">
+                  <i data-lucide="hard-drive"></i>Saved locally in browser
+                </span>
+                <button type="submit" class="btn btn-royal btn-sm px-3 py-2 d-inline-flex align-items-center gap-2">
+                  <i data-lucide="send"></i>
+                  <span>Send Message</span>
+                </button>
+              </div>
+            </form>
           </div>
 
-          <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100" data-aos-duration="600">
-            <footer id="kontak" class="idn-bg-primary rounded-3 p-4 h-100 d-flex flex-column justify-content-between gap-3 shadow-sm">
-              <div>
-                <span class="font-display fw-bold fs-5 text-white d-block mb-1">Kontak Akademik IDNBS</span>
-                <p class="small idn-text-primary-container mb-0">
-                  akademik@idnbs.sch.id • Senin–Jumat, 07:00–16:00 WIB
-                </p>
-              </div>
-              <span class="badge rounded-pill idn-bg-accent font-label fw-semibold px-3 py-2 align-self-start">
-                Layanan Bantuan Siswa Aktif
-              </span>
-            </footer>
+          <!-- Papan Komentar -->
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h3 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+              <i data-lucide="message-square-text"></i>
+              <span>Comment Board ( <span id="comment-total">0</span> )</span>
+            </h3>
+            <span class="eyebrow-mono">PUBLIC</span>
           </div>
+
+          <div id="menfess-feed" class="d-flex flex-column gap-3"></div>
         </div>
       </div>
     </section>
+
+    <!-- Large Footer -->
+    <footer class="site-footer py-5">
+      <div class="container py-lg-3">
+        <div class="row g-4 align-items-start pb-4 border-bottom" style="border-color: var(--navy-soft) !important;">
+          <div class="col-lg-5">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="brand-mark font-mono-dev small">&lt;/&gt;</span>
+              <span class="fw-bold fs-5 text-white">X RPL B</span>
+            </div>
+            <p class="small mb-3" style="color: #a8b7e6; max-width: 360px; line-height: 1.65;">
+              Website resmi kelas X RPL B — SMK IDN Boarding School. Ruang berbagi informasi jadwal, struktur kelas, dokumentasi, dan papan pesan kelas.
+            </p>
+            <span class="badge font-mono-dev px-3 py-2" style="background-color: var(--navy-mid); color: var(--cream); border: 1px solid var(--navy-soft); border-radius: 6px;">
+              Academic Year 2026 / 2027
+            </span>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <h4 class="font-mono-dev text-uppercase small fw-semibold mb-3" style="color: var(--cream); letter-spacing: 0.08em;">
+              Navigation
+            </h4>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#hero" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">Home</a>
+              <a href="about.html" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">About</a>
+              <a href="#pengurus" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">Structure</a>
+              <a href="#dokumentasi" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">Gallery</a>
+              <a href="jadwal.html" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">Schedule</a>
+              <a href="#papan-kelas" class="btn btn-sm btn-outline-light px-3" style="border-radius: 6px;">Menfess</a>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 text-lg-end">
+            <h4 class="font-mono-dev text-uppercase small fw-semibold mb-3" style="color: var(--cream); letter-spacing: 0.08em;">
+              Quick Action
+            </h4>
+            <a href="#hero" class="btn btn-royal d-inline-flex align-items-center gap-2">
+              <i data-lucide="arrow-up"></i>
+              <span>Back to Home</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-4 d-flex flex-wrap align-items-center justify-content-between gap-2 small" style="color: #a8b7e6;">
+          <span>&copy; 2026 X RPL B &bull; SMK IDN Boarding School</span>
+          <span class="font-mono-dev">Built with Bootstrap 5</span>
+        </div>
+      </div>
+    </footer>
 
     <!-- Toast -->
     <div
       id="toast-box"
-      class="d-none position-fixed bottom-0 end-0 m-4 idn-bg-primary px-4 py-3 rounded-3 shadow-lg"
-      style="z-index: 1080;"
+      class="d-none position-fixed bottom-0 end-0 m-4 px-3 py-2 shadow-lg"
+      style="z-index: 1080; background-color: var(--navy-deep); color: #ffffff; border: 1px solid var(--royal); border-radius: 8px;"
     >
-      <div class="d-flex align-items-center gap-2">
-        <span class="material-symbols-outlined idn-text-accent fs-5" aria-hidden="true">notifications_active</span>
-        <span id="toast-msg" class="font-label small fw-semibold text-white">Pengingat aktif.</span>
+      <div class="d-flex align-items-center gap-2 small">
+        <i data-lucide="check-circle-2" style="color: var(--cream);"></i>
+        <span id="toast-msg">Message sent.</span>
       </div>
     </div>
 
@@ -625,250 +1014,215 @@
     <script>
       AOS.init({
         once: true,
-        offset: 80,
+        offset: 70,
       });
 
-      const jadwalByDay = {
-        senin: [
-          { title: 'Basis Data Lanjut', time: '07:30 - 09:00', icon: 'storage', desc: 'Normalisasi tabel dan indeks kueri SQL.' },
-          { title: 'Desain Produk', time: '09:30 - 11:00', icon: 'palette', desc: 'Riset pengguna dan prototipe aplikasi.' },
-          { title: 'Bahasa Inggris', time: '11:15 - 12:30', icon: 'translate', desc: 'Presentasi proyek digital.' }
-        ],
-        selasa: [
-          { title: 'Pemrograman Backend', time: '07:30 - 09:30', icon: 'dns', desc: 'Membangun REST API terstruktur.' }
-        ],
-        rabu: [
-          { title: 'Matematika Terapan', time: '08:00 - 09:30', icon: 'calculate', desc: 'Statistika dan probabilitas.' }
-        ],
-        kamis: [
-          { title: 'UI Engineering', time: '07:30 - 09:00', icon: 'code', desc: 'Animasi web dan aksesibilitas.' }
-        ],
-        jumat: [
-          { title: 'Evaluasi Sprint', time: '08:00 - 10:00', icon: 'groups', desc: 'Demo mingguan kelas X RPL B.' }
-        ]
-      };
-
-      let currentDay = 'senin';
-      const activeReminders = new Set(['Basis Data Lanjut']);
-
-      function renderSchedule() {
-        const dayItems = jadwalByDay[currentDay] || [];
-        document.getElementById('student-schedule-grid').innerHTML = dayItems.map(item => {
-          const isReminded = activeReminders.has(item.title);
-          return `
-            <div class="col-md-6 col-lg-4">
-              <article class="idn-bg-surface idn-border-outline rounded-3 p-3 d-flex flex-column justify-content-between gap-2 h-100">
-                <header class="d-flex align-items-start justify-content-between gap-2">
-                  <div>
-                    <h3 class="font-title fw-semibold fs-6 mb-1">${item.title}</h3>
-                    <p class="font-mono-code small idn-text-primary mb-0">${item.time}</p>
-                  </div>
-                  <span class="material-symbols-outlined idn-text-accent fs-5" aria-hidden="true">${item.icon}</span>
-                </header>
-                <p class="small idn-text-muted mb-2">${item.desc}</p>
-                <footer class="pt-2 border-top" style="border-color: var(--idn-outline-variant) !important;">
-                  <button
-                    type="button"
-                    onclick="toggleReminder('${item.title}')"
-                    class="btn btn-sm d-inline-flex align-items-center gap-1 font-label fw-semibold border-0 ${isReminded ? 'idn-bg-accent' : 'idn-bg-accent-container'}"
-                  >
-                    <span class="material-symbols-outlined fs-6" aria-hidden="true">notifications_active</span>
-                    <span>${isReminded ? 'Pengingat Aktif' : 'Ingatkan Saya'}</span>
-                  </button>
-                </footer>
-              </article>
-            </div>
-          `;
-        }).join('');
-      }
-
-      function selectDay(day, btn) {
-        currentDay = day;
-        document.querySelectorAll('.day-tab').forEach(tab => {
-          tab.setAttribute('aria-selected', 'false');
-          tab.className = 'day-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0';
+      // Keep selection highlight on navbar link when clicked
+      document.querySelectorAll("#nav-links .nav-link-custom").forEach(link => {
+        link.addEventListener("click", function () {
+          document.querySelectorAll("#nav-links .nav-link-custom").forEach(item => {
+            item.classList.remove("active");
+          });
+          this.classList.add("active");
         });
-        btn.setAttribute('aria-selected', 'true');
-        btn.className = 'day-tab btn btn-sm idn-bg-primary font-label fw-semibold px-3 py-1 border-0';
-        renderSchedule();
-      }
+      });
 
-      function toggleReminder(subject) {
-        if (activeReminders.has(subject)) {
-          activeReminders.delete(subject);
-          showToast('Pengingat dimatikan: ' + subject);
-        } else {
-          activeReminders.add(subject);
-          showToast('Pengingat diaktifkan untuk: ' + subject);
+      // Theme toggle
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const btn = document.getElementById("theme-toggle");
+        if (btn) {
+          btn.innerHTML = `<i data-lucide="${theme === "dark" ? "sun" : "moon"}" style="width: 16px; height: 16px;"></i>`;
         }
-        document.getElementById('kpi-reminder-count').textContent = `${activeReminders.size} Jadwal`;
-        renderSchedule();
+        if (window.lucide) {
+          lucide.createIcons();
+        }
       }
 
-      function handleDaftar(e) {
-        e.preventDefault();
-        showToast('Pendaftaran ' + document.getElementById('daftar-club').value + ' berhasil dikirim.');
+      function toggleTheme() {
+        const btn = document.getElementById("theme-toggle");
+        if (btn) {
+          btn.classList.add("is-animating");
+          setTimeout(() => btn.classList.remove("is-animating"), 360);
+        }
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        const next = current === "dark" ? "light" : "dark";
+        localStorage.setItem("xrplb_theme", next);
+        applyTheme(next);
       }
 
-      let toastTimer;
-      function showToast(msg) {
-        const box = document.getElementById('toast-box');
-        document.getElementById('toast-msg').textContent = msg;
-        box.classList.remove('d-none');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => box.classList.add('d-none'), 3000);
-      }
+      applyTheme(localStorage.getItem("xrplb_theme") || "light");
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
+      // Render Class Members (13 Siswa)
+      const members = [
+        "Fathan", "Mikhail", "Rafasya", "Musa",
+        "Vano", "Ale", "Attar", "Ihsan",
+        "Razzan", "Dimas", "Ariq", "Mufid",
+        "Arka"
+      ];
 
-      const manfessItems = [
+      document.getElementById("member-list").innerHTML = members.map((name, idx) => `
+        <div class="col-6 col-sm-4 col-md-3">
+          <div class="member-chip">
+            <span class="member-avatar font-mono-dev">${idx + 1}</span>
+            <span>${name}</span>
+          </div>
+        </div>
+      `).join("");
+
+      // Menfess (localStorage persisted)
+      const STORAGE_KEY = "xrplb_menfess_v1";
+      const defaultMenfess = [
         {
           id: 1,
-          category: 'Apresiasi',
-          from: 'Anak Baris Tengah',
-          to: 'Regu Piket Rabu',
-          msg: 'Terima kasih regu piket hari Rabu yang sudah bikin kelas rapi dan wangi dari pagi!',
-          time: '10 mnt lalu',
-          likes: 14,
-          liked: false
+          name: "Anonim",
+          category: "Pesan",
+          text: "Semangat terus anak-anak X RPL B, semoga project akhir semester lancar semua!",
+          date: "4 Des 2026, 10.44"
         },
         {
           id: 2,
-          category: 'Aspirasi',
-          from: 'Anonim X',
-          to: 'Pengurus Kelas',
-          msg: 'Tolong spidol papan tulis hitam di meja guru dicek lagi ya, kemarin sudah mulai habis tintanya.',
-          time: '45 mnt lalu',
-          likes: 9,
-          liked: true
+          name: "Anonim",
+          category: "Pesan",
+          text: "Halo 🔥",
+          date: "4 Des 2026, 09.21"
         },
         {
           id: 3,
-          category: 'Rahasia',
-          from: 'Secret Supporter',
-          to: 'Tim Lomba LKS',
-          msg: 'Semangat latihan buat tim LKS X RPL B, semoga hasil kerja kerasnya membuahkan juara!',
-          time: '2 jam lalu',
-          likes: 21,
-          liked: false
-        },
-        {
-          id: 4,
-          category: 'Apresiasi',
-          from: 'Calon Backend Dev',
-          to: 'Pak Hendra',
-          msg: 'Penjelasan normalisasi tabel Basis Data hari ini gampang banget dipahami, terima kasih Pak!',
-          time: '4 jam lalu',
-          likes: 17,
-          liked: false
+          name: "Nathan",
+          category: "Apresiasi",
+          text: "Makasih buat pengurus kelas yang udah gercep ngurus kebutuhan kelas minggu ini.",
+          date: "4 Des 2026, 08.15"
         }
       ];
 
-      let currentManfessFilter = 'all';
+      function loadMenfess() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (err) {
+          // ignore storage errors
+        }
+        return [...defaultMenfess];
+      }
 
-      function renderManfess() {
-        const filtered = currentManfessFilter === 'all'
-          ? manfessItems
-          : manfessItems.filter(item => item.category === currentManfessFilter);
+      function saveMenfess(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          // ignore storage errors
+        }
+      }
 
-        document.getElementById('manfess-count').textContent = `${filtered.length} Pesan`;
+      let menfessList = loadMenfess();
 
-        const listEl = document.getElementById('manfess-list');
-        if (filtered.length === 0) {
-          listEl.innerHTML = `
-            <div class="col-12">
-              <div class="idn-bg-surface idn-border-outline rounded-3 p-4 text-center">
-                <span class="material-symbols-outlined idn-text-muted fs-2 d-block mb-1" aria-hidden="true">forum</span>
-                <p class="small idn-text-muted mb-0">Belum ada pesan pada kategori ini.</p>
-              </div>
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatNow() {
+        const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}, ${hh}.${mm}`;
+      }
+
+      function renderMenfess() {
+        document.getElementById("comment-total").textContent = menfessList.length;
+        const feed = document.getElementById("menfess-feed");
+
+        if (menfessList.length === 0) {
+          feed.innerHTML = `
+            <div class="surface-card p-4 text-center small" style="color: var(--ink-muted);">
+              Belum ada pesan di papan kelas. Jadilah yang pertama mengirim!
             </div>
           `;
           return;
         }
 
-        listEl.innerHTML = filtered.map(item => {
-          const badgeClass = item.category === 'Rahasia' ? 'idn-bg-accent-container' : 'idn-bg-primary-container';
+        feed.innerHTML = menfessList.map(item => {
+          const safeName = escapeHtml(item.name || "Anonim");
+          const initial = safeName.charAt(0).toUpperCase() || "A";
           return `
-            <div class="col-md-6">
-              <article class="idn-bg-surface idn-border-outline rounded-3 p-3 d-flex flex-column justify-content-between gap-2 h-100">
-                <div>
-                  <header class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                    <span class="badge rounded-pill ${badgeClass} font-label fw-semibold px-2 py-1">${escapeHtml(item.category)}</span>
-                    <span class="font-mono-code small idn-text-muted">${escapeHtml(item.time)}</span>
-                  </header>
-                  <p class="small mb-2">"${escapeHtml(item.msg)}"</p>
+            <article class="surface-card p-3 p-md-4">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="comment-avatar">${initial}</span>
+                  <span class="fw-semibold small">${safeName}</span>
+                  <span class="cat-pill">${escapeHtml(item.category)}</span>
                 </div>
-                <footer class="d-flex align-items-center justify-content-between gap-2 pt-2 border-top" style="border-color: var(--idn-outline-variant) !important;">
-                  <div class="font-mono-code small idn-text-primary text-truncate">
-                    ${escapeHtml(item.from)} &rarr; ${escapeHtml(item.to)}
-                  </div>
-                  <button
-                    type="button"
-                    onclick="toggleManfessLike(${item.id})"
-                    class="btn btn-sm d-inline-flex align-items-center gap-1 font-mono-code fw-semibold border-0 flex-shrink-0 ${item.liked ? 'idn-bg-accent' : 'idn-bg-accent-container'}"
-                  >
-                    <span class="material-symbols-outlined fs-6" aria-hidden="true">favorite</span>
-                    <span>${item.likes}</span>
-                  </button>
-                </footer>
-              </article>
-            </div>
+                <span class="font-mono-dev" style="font-size: 0.72rem; color: var(--ink-muted);">
+                  ${escapeHtml(item.date)}
+                </span>
+              </div>
+              <p class="mb-0 small" style="line-height: 1.55; white-space: pre-line;">${escapeHtml(item.text)}</p>
+            </article>
           `;
-        }).join('');
+        }).join("");
       }
 
-      function filterManfess(category, btn) {
-        currentManfessFilter = category;
-        document.querySelectorAll('.manfess-tab').forEach(tab => {
-          tab.setAttribute('aria-selected', 'false');
-          tab.className = 'manfess-tab btn btn-sm idn-text-muted font-label fw-semibold px-3 py-1 border-0';
-        });
-        btn.setAttribute('aria-selected', 'true');
-        btn.className = 'manfess-tab btn btn-sm idn-bg-primary font-label fw-semibold px-3 py-1 border-0';
-        renderManfess();
+      function addEmoji(emoji) {
+        const textarea = document.getElementById("menfess-text");
+        if (textarea.value.length + emoji.length > 400) return;
+        textarea.value += emoji;
+        textarea.focus();
+        updateCharCount();
       }
 
-      function toggleManfessLike(id) {
-        const target = manfessItems.find(item => item.id === id);
-        if (!target) return;
-        target.liked = !target.liked;
-        target.likes += target.liked ? 1 : -1;
-        renderManfess();
+      function updateCharCount() {
+        const len = document.getElementById("menfess-text").value.length;
+        document.getElementById("char-count").textContent = `${len}/400`;
       }
 
-      function handleManfess(e) {
+      function submitMenfess(e) {
         e.preventDefault();
-        const category = document.getElementById('manfess-category').value;
-        const from = document.getElementById('manfess-from').value.trim() || 'Anonim';
-        const to = document.getElementById('manfess-to').value.trim() || 'Kelas X RPL B';
-        const msg = document.getElementById('manfess-msg').value.trim();
-        if (!msg) return;
+        const nameInput = document.getElementById("menfess-name");
+        const catInput = document.getElementById("menfess-category");
+        const textInput = document.getElementById("menfess-text");
 
-        manfessItems.unshift({
+        const text = textInput.value.trim();
+        if (!text) return;
+
+        const newItem = {
           id: Date.now(),
-          category,
-          from,
-          to,
-          msg,
-          time: 'Baru saja',
-          likes: 0,
-          liked: false
-        });
+          name: nameInput.value.trim() || "Anonim",
+          category: catInput.value,
+          text,
+          date: formatNow()
+        };
 
-        e.target.reset();
-        renderManfess();
-        showToast('Menfess kamu berhasil dikirim ke papan kelas!');
+        menfessList.unshift(newItem);
+        saveMenfess(menfessList);
+
+        nameInput.value = "";
+        textInput.value = "";
+        updateCharCount();
+        renderMenfess();
+        showToast("Your message is now live on the class board!");
       }
 
-      renderSchedule();
-      renderManfess();
+      let toastTimer;
+      function showToast(msg) {
+        const box = document.getElementById("toast-box");
+        document.getElementById("toast-msg").textContent = msg;
+        box.classList.remove("d-none");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add("d-none"), 2800);
+      }
+
+      renderMenfess();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
     </script>
   </body>
 </html>
