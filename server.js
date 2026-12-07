@@ -75,17 +75,17 @@ function collectBody(req, maxBytes = 16 * 1024) {
 
 const REDIRECT_HTML = {
   "/index.html": "/",
-  "/about.html": "/about",
-  "/jadwal.html": "/schedules",
+  "/about.html": "/about/",
+  "/jadwal.html": "/schedules/",
 };
 
 const CLEAN_ROUTES = {
   "/": "/index.html",
   "/home": "/index.html",
-  "/about": "/about.html",
-  "/schedules": "/jadwal.html",
-  "/schedule": "/jadwal.html",
-  "/jadwal": "/jadwal.html",
+  "/about": "/about/index.html",
+  "/schedules": "/schedules/index.html",
+  "/schedule": "/schedules/index.html",
+  "/jadwal": "/schedules/index.html",
 };
 
 function serveStaticFile(reqPath, res) {
