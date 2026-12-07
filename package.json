@@ -1,0 +1,9 @@
+{
+  "name": "web-class-finalproject",
+  "version": "1.0.0",
+  "description": "Portal Kelas X RPL B - SMK IDN Boarding School",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
